@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>عبقرية الرياضيات — صبا الزهراني</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f1fb; --surface:#ffffff; --surface2:#efeafd; --ink:#241b4d; --muted:#5d5680;
+  --line:#ddd5f5; --indigo:#4b2fb3; --indigo2:#6d4bd8; --teal:#0e8f86; --gold:#e9a813;
+  --pink:#d6457a; --good:#12805c; --goodbg:#e2f5ec; --bad:#c0392b; --badbg:#fdecea;
+  --shadow:0 10px 30px rgba(61,38,140,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14102b; --surface:#201a42; --surface2:#2a2260; --ink:#f2efff; --muted:#c3bce8;
+    --line:#3d3480; --indigo:#a68bff; --indigo2:#8f73f2; --teal:#3fd0c4; --gold:#ffc94d;
+    --good:#4ade9e; --goodbg:#123a2c; --bad:#ff9a8f; --badbg:#47201d; --shadow:0 10px 30px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;font-size:17px;line-height:1.75;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.font-head{font-family:"Cairo","Tajawal",sans-serif;line-height:1.35}
+.num{direction:ltr;unicode-bidi:isolate;font-weight:800}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 64px}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+a{color:var(--indigo)}
+
+/* ---------- الغلاف ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;text-align:center;
+  background:linear-gradient(135deg,#2c1470 0%,#4b2fb3 45%,#0e7c86 100%);
+  padding:56px 20px 44px;border-radius:0 0 36px 36px}
+.hero .sym{position:absolute;font-family:"Cairo",sans-serif;font-weight:900;color:rgba(255,255,255,.14);pointer-events:none;user-select:none}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.45);
+  padding:4px 18px;border-radius:999px;font-weight:800;font-size:.95rem}
+.hero h1{margin:14px 0 0;font-size:clamp(2.4rem,8vw,4.2rem);font-weight:900}
+.hero .name{margin:2px 0 0;font-family:"Cairo",sans-serif;font-size:clamp(2rem,7vw,3.4rem);font-weight:900;color:#ffd75e}
+.hero .sub{margin:10px auto 0;max-width:640px;font-size:1.1rem;color:#e9e4ff}
+.hero .stars-row{font-size:1.5rem;letter-spacing:6px;color:#ffd75e;margin-top:14px}
+.stats{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:-26px auto 0;position:relative;z-index:2;max-width:860px;padding:0 16px}
+.stat{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  padding:12px 20px;min-width:150px;flex:1 1 150px;text-align:center}
+.stat .v{font-family:"Cairo",sans-serif;font-size:1.7rem;font-weight:900;color:var(--indigo);line-height:1.2;direction:ltr;unicode-bidi:isolate}
+.stat .l{color:var(--muted);font-weight:700;font-size:.92rem}
+.progress-card{max-width:860px;margin:16px auto 0;background:var(--surface);border:1.5px solid var(--line);
+  border-radius:18px;padding:16px 20px;box-shadow:var(--shadow)}
+.bar{height:16px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .5s}
+.progress-card .row{display:flex;justify-content:space-between;gap:10px;font-weight:800;margin-bottom:8px;flex-wrap:wrap}
+
+/* ---------- التنقل ---------- */
+nav.chapters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:28px 0 6px}
+nav.chapters a{text-decoration:none;background:var(--surface);border:2px solid var(--line);color:var(--ink);
+  font-weight:800;padding:10px 18px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+nav.chapters a:hover{border-color:var(--indigo2)}
+nav.chapters a .done{color:var(--good);font-weight:900}
+
+/* ---------- الفصول ---------- */
+section.chapter{margin-top:40px;background:var(--surface);border:1.5px solid var(--line);border-radius:26px;
+  box-shadow:var(--shadow);overflow:hidden}
+.ch-head{padding:24px 26px 18px;color:#fff}
+.ch-head .k{font-weight:800;opacity:.9}
+.ch-head h2{margin:2px 0 4px;font-size:clamp(1.5rem,4.5vw,2.1rem);font-weight:900}
+.ch-head p{margin:0;opacity:.95}
+.c1 .ch-head{background:linear-gradient(120deg,#4b2fb3,#7a4fe0)}
+.c2 .ch-head{background:linear-gradient(120deg,#0e7c86,#14a3a8)}
+.c3 .ch-head{background:linear-gradient(120deg,#b03a6b,#d6457a)}
+.c4 .ch-head{background:linear-gradient(120deg,#b96a00,#e08a00)}
+.c5 .ch-head{background:linear-gradient(120deg,#1d6fb8,#2f97d6)}
+.ch-body{padding:22px 26px 28px}
+.ch-body h3{color:var(--indigo);margin:20px 0 10px;font-size:1.25rem}
+.ch-body h3:first-child{margin-top:0}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.sum-card{background:var(--surface2);border-radius:16px;padding:14px 16px}
+.sum-card b{display:block;color:var(--indigo);font-family:"Cairo",sans-serif;margin-bottom:2px}
+.example{border:2px dashed var(--gold);border-radius:18px;padding:16px 20px;margin-top:8px;background:color-mix(in srgb,var(--gold) 7%,var(--surface))}
+.example .q{font-weight:800;font-size:1.08rem}
+.example ol{margin:8px 0;padding-inline-start:22px}
+.example li{margin:4px 0}
+.example .ans{font-weight:900;color:var(--good)}
+table.tbl{border-collapse:collapse;margin:10px auto;text-align:center;min-width:min(420px,100%)}
+table.tbl th,table.tbl td{border:1.5px solid var(--line);padding:6px 14px}
+table.tbl th{background:var(--surface2);font-family:"Cairo",sans-serif}
+.bars{display:flex;align-items:flex-end;gap:14px;justify-content:center;height:150px;margin:14px 0 4px;direction:ltr}
+.bars .col{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.bars .col i{display:block;width:44px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#14a3a8,#0e7c86)}
+.bars .col span{font-weight:800;font-size:.9rem}
+.ladder{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-weight:800;margin:12px 0}
+.ladder .u{background:var(--surface2);border-radius:12px;padding:6px 14px}
+.ladder .arr{color:var(--gold);font-size:1.2rem}
+
+/* ---------- التدريبات ---------- */
+.q-card{border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;margin-top:14px}
+.q-card .qt{font-weight:800;font-size:1.08rem;margin-bottom:12px}
+.q-card .qt .qn{display:inline-block;background:var(--indigo);color:#fff;border-radius:50%;width:32px;height:32px;
+  line-height:32px;text-align:center;font-family:"Cairo",sans-serif;margin-inline-end:8px;vertical-align:middle}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.opt{-webkit-appearance:none;appearance:none;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px 14px;
+  font-size:1.05rem;font-weight:700;color:var(--ink);text-align:center;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--indigo2)}
+.opt:disabled{cursor:default;opacity:.85}
+.opt.correct{background:var(--goodbg);border-color:var(--good);color:var(--good)}
+.opt.wrong{background:var(--badbg)!important;border-color:var(--bad);color:var(--bad)}
+.feedback{margin-top:12px;border-radius:14px;padding:12px 16px;font-weight:700;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:var(--goodbg);color:var(--good)}
+.feedback.no{background:var(--badbg);color:var(--bad)}
+.feedback .exp{display:block;font-weight:500;color:var(--ink);margin-top:4px}
+.ch-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:20px;
+  background:var(--surface2);border-radius:16px;padding:14px 18px;font-weight:800}
+.ch-foot .st{font-size:1.6rem;letter-spacing:4px;color:var(--gold)}
+.ch-foot .st .off{color:var(--line)}
+
+/* ---------- الاختبار ---------- */
+section.exam,section.cert{margin-top:44px;background:var(--surface);border:1.5px solid var(--line);
+  border-radius:26px;box-shadow:var(--shadow);overflow:hidden}
+.exam .ch-head{background:linear-gradient(120deg,#2c1470,#b03a6b)}
+.cert .ch-head{background:linear-gradient(120deg,#8a5a00,#e9a813)}
+.btn{display:inline-block;border:none;border-radius:999px;padding:12px 30px;font-size:1.1rem;font-weight:900;
+  font-family:"Cairo",sans-serif;background:linear-gradient(120deg,var(--indigo),var(--indigo2));color:#fff}
+.btn:hover{filter:brightness(1.1)}
+.btn.gold{background:linear-gradient(120deg,#c07f00,#e9a813);color:#fff}
+.btn.ghost{background:var(--surface);color:var(--indigo);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.exam-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px;font-weight:900}
+.timer{font-family:"Cairo",sans-serif;font-size:1.5rem;background:var(--surface2);border-radius:14px;padding:4px 18px;direction:ltr}
+.timer.warn{color:var(--bad);background:var(--badbg)}
+.exam-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:18px}
+.result{text-align:center;padding:10px 0}
+.result .big{font-family:"Cairo",sans-serif;font-size:3rem;font-weight:900;color:var(--indigo);line-height:1.2;direction:ltr;unicode-bidi:isolate}
+.review{margin-top:18px;text-align:start}
+.review .r-item{border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:10px}
+.review .r-item.ok{border-color:var(--good)} .review .r-item.no{border-color:var(--bad)}
+.hidden{display:none!important}
+
+/* ---------- الشهادة ---------- */
+.cert-preview{border:4px double var(--gold);border-radius:20px;text-align:center;padding:34px 22px;margin:8px 0 18px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 8%,var(--surface)),var(--surface))}
+.cert-preview .t1{font-family:"Cairo",sans-serif;font-size:1.9rem;font-weight:900;color:var(--indigo)}
+.cert-preview .nm{font-family:"Cairo",sans-serif;font-size:2.4rem;font-weight:900;color:#b97e00;margin:6px 0}
+@media (prefers-color-scheme:dark){.cert-preview .nm{color:var(--gold)}}
+.cert-preview .score{font-weight:900;font-size:1.25rem}
+footer{text-align:center;color:var(--muted);margin-top:44px;font-weight:700}
+.reset-row{text-align:center;margin-top:26px}
+@media (max-width:560px){ .ch-body{padding:18px 16px 24px} .opts{grid-template-columns:1fr 1fr} .stat{min-width:104px} }
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="sym" style="top:18px;inset-inline-start:6%;font-size:3.4rem">π</span>
+  <span class="sym" style="top:70px;inset-inline-end:8%;font-size:2.6rem">÷</span>
+  <span class="sym" style="bottom:26px;inset-inline-start:12%;font-size:2.4rem">√</span>
+  <span class="sym" style="bottom:60px;inset-inline-end:5%;font-size:3rem">×</span>
+  <span class="sym" style="top:16px;inset-inline-end:26%;font-size:1.8rem">∞</span>
+  <span class="sym" style="bottom:14px;inset-inline-start:34%;font-size:1.7rem">%</span>
+  <span class="badge">الصف السادس الابتدائي · المنهج السعودي · الفصل الدراسي الأول</span>
+  <h1>عبقرية الرياضيات</h1>
+  <p class="name">صبا الزهراني</p>
+  <p class="sub">أهلًا بكِ يا صبا في مراجعتكِ الخاصة! خمسة فصول، أمثلة محلولة خطوة بخطوة، وتدريبات ممتعة تجمعين فيها النقاط والنجوم. أنتِ قادرة على الإتقان، فابدئي بثقة يا بطلتي.</p>
+  <div class="stars-row" aria-hidden="true">★ ★ ★</div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="v" id="stPoints">0</div><div class="l">نقاطي ⭐</div></div>
+    <div class="stat"><div class="v" id="stStars">0 / 15</div><div class="l">نجومي</div></div>
+    <div class="stat"><div class="v" id="stBest">—</div><div class="l">أفضل نتيجة في الاختبار الشامل</div></div>
+  </div>
+  <div class="progress-card">
+    <div class="row"><span>تقدّمكِ في التدريبات يا صبا</span><span id="progText">0 من 30 تدريبًا</span></div>
+    <div class="bar"><i id="progBar"></i></div>
+    <p style="margin:8px 0 0;color:var(--muted);font-weight:700">نقاطكِ ونجومكِ وتقدّمكِ محفوظة على هذا الجهاز، فستجدينها كما هي عند عودتكِ.</p>
+  </div>
+
+  <nav class="chapters" id="chapNav" aria-label="فصول المراجعة"></nav>
+
+  <div id="chapters"></div>
+
+  <!-- الاختبار الشامل -->
+  <section class="exam" id="exam">
+    <div class="ch-head">
+      <div class="k">تحدّي العبقرية</div>
+      <h2>الاختبار الشامل المؤقّت</h2>
+      <p>عشرون سؤالًا من الفصول الخمسة في عشرين دقيقة. ركّزي يا صبا، وستبهرين الجميع!</p>
+    </div>
+    <div class="ch-body">
+      <div id="examStart">
+        <p>عند بدء الاختبار سيبدأ العدّاد. يمكنكِ التنقّل بين الأسئلة وتغيير إجاباتكِ قبل التسليم، وسيُسلَّم الاختبار تلقائيًا عند انتهاء الوقت.</p>
+        <p id="examBestNote" style="font-weight:800"></p>
+        <button class="btn" id="btnStartExam">ابدئي الاختبار يا صبا 🚀</button>
+      </div>
+      <div id="examPlay" class="hidden">
+        <div class="exam-top">
+          <span id="examQInfo"></span>
+          <span class="timer" id="examTimer">20:00</span>
+        </div>
+        <div class="bar" style="margin-bottom:16px"><i id="examBar"></i></div>
+        <div class="q-card" style="margin-top:0">
+          <div class="qt" id="examQText"></div>
+          <div class="opts" id="examOpts"></div>
+        </div>
+        <div class="exam-nav">
+          <button class="btn ghost" id="btnPrev">السابق</button>
+          <button class="btn ghost" id="btnNext">التالي</button>
+          <button class="btn gold" id="btnSubmit">تسليم الاختبار</button>
+        </div>
+        <p id="examWarn" style="font-weight:800;color:var(--bad)"></p>
+      </div>
+      <div id="examResult" class="hidden"></div>
+    </div>
+  </section>
+
+  <!-- الشهادة -->
+  <section class="cert" id="certificate">
+    <div class="ch-head">
+      <div class="k">جائزتكِ المستحقة</div>
+      <h2>شهادة تقدير صبا الزهراني</h2>
+      <p>بعد إنهاء الاختبار الشامل يمكنكِ تنزيل شهادتكِ باسمكِ ونتيجتكِ.</p>
+    </div>
+    <div class="ch-body">
+      <div class="cert-preview">
+        <div aria-hidden="true" style="font-size:1.6rem;color:var(--gold);letter-spacing:8px">★ ★ ★</div>
+        <div class="t1">شهادة تقدير</div>
+        <p style="margin:8px 0 0">تُمنح هذه الشهادة إلى عبقرية الرياضيات</p>
+        <div class="nm">صبا الزهراني</div>
+        <p style="margin:0">لتميّزها في مراجعة رياضيات الصف السادس الابتدائي — الفصل الدراسي الأول</p>
+        <p class="score" id="certScore">أنهي الاختبار الشامل لتظهر نتيجتكِ هنا يا صبا</p>
+      </div>
+      <div style="text-align:center">
+        <button class="btn gold" id="btnCert" disabled>تنزيل الشهادة 🖼️</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="reset-row">
+    <button class="btn ghost" id="btnReset">تصفير تقدّمي والبدء من جديد</button>
+  </div>
+
+  <footer>بالتوفيق يا صبا الزهراني — عبقرية الرياضيات القادمة بإذن الله 🌟</footer>
+</div>
+
+<script>
+"use strict";
+var N = function(s){ return '<span class="num">'+s+'</span>'; };
+
+var CHAPTERS = [
+{ id:1, title:"الجبر: الأنماط العددية والدوال", intro:"اكتشفي القاعدة الخفية في الأعداد، وتعرّفي على المتغيرات والدوال والمعادلات.",
+  summary:[
+    ["النمط العددي","سلسلة أعداد تتبع قاعدة ثابتة، مثل إضافة عدد أو الضرب فيه كل مرة."],
+    ["العوامل والمضاعفات","عوامل العدد هي الأعداد التي يقبل القسمة عليها دون باقٍ، ومضاعفاته ناتج ضربه في أعداد كلية."],
+    ["القوى والأسس","الأس يخبركِ كم مرة يتكرر ضرب الأساس في نفسه: "+N("2⁴ = 2×2×2×2 = 16")+"."],
+    ["ترتيب العمليات","الأقواس أولًا، ثم القوى، ثم الضرب والقسمة، ثم الجمع والطرح من اليسار إلى اليمين."],
+    ["المتغير والعبارة","المتغير رمز مثل (س) يمثل عددًا مجهولًا، والعبارة الجبرية تجمع أعدادًا ومتغيرات وعمليات."],
+    ["الدالة","علاقة تربط كل قيمة مُدخلة بقيمة مخرجة واحدة، ولها قاعدة مثل: المخرجة = "+N("2×")+"المدخلة "+N("+ 1")+"."]
+  ],
+  example:{ q:"جدول دالة: المدخلة "+N("1")+" مخرجتها "+N("4")+"، والمدخلة "+N("2")+" مخرجتها "+N("7")+"، والمدخلة "+N("3")+" مخرجتها "+N("10")+". ما قاعدة الدالة؟ وما مخرجة المدخلة "+N("5")+"؟",
+    steps:["لاحظي الفرق بين المخرجات المتتالية: "+N("7 − 4 = 3")+" و"+N("10 − 7 = 3")+"، إذن نضرب المدخلة في "+N("3")+".",
+           "جرّبي: "+N("3 × 1 = 3")+" ونحتاج "+N("4")+"، إذن نضيف "+N("1")+". القاعدة: المخرجة = "+N("3 ×")+" المدخلة "+N("+ 1")+".",
+           "تحققي: "+N("3 × 2 + 1 = 7")+" ✓ و"+N("3 × 3 + 1 = 10")+" ✓.",
+           "مخرجة المدخلة "+N("5")+" هي: "+N("3 × 5 + 1 = 16")+"."],
+    ans:"القاعدة: المخرجة = 3 × المدخلة + 1، ومخرجة 5 هي 16." },
+  questions:[
+    {q:"ما العدد التالي في النمط: "+N("3 ، 7 ، 11 ، 15 ، …")+"؟", opts:[N("18"),N("19"),N("20"),N("21")], a:1,
+     exp:"القاعدة إضافة "+N("4")+" كل مرة: "+N("15 + 4 = 19")+"."},
+    {q:"ما عوامل العدد "+N("18")+" كاملة؟", opts:[N("1, 2, 3, 6, 9, 18"),N("1, 2, 3, 9, 18"),N("2, 3, 6, 9, 18"),N("1, 3, 6, 12, 18")], a:0,
+     exp:"الأعداد التي تقسم "+N("18")+" دون باقٍ هي: "+N("1, 2, 3, 6, 9, 18")+"."},
+    {q:"ما قيمة "+N("2⁴")+"؟", opts:[N("8"),N("12"),N("16"),N("24")], a:2,
+     exp:N("2⁴ = 2 × 2 × 2 × 2 = 16")+"."},
+    {q:"ما قيمة العبارة: "+N("5 + 3 × 2")+"؟", opts:[N("16"),N("11"),N("13"),N("10")], a:1,
+     exp:"الضرب قبل الجمع: "+N("3 × 2 = 6")+" ثم "+N("5 + 6 = 11")+"."},
+    {q:"عبّري جبريًا عن: «عدد ما (س) مضاف إليه "+N("7")+"»", opts:[N("7 − س"),N("7س"),N("س + 7"),N("س ÷ 7")], a:2,
+     exp:"«مضاف إليه» تعني الجمع، فالعبارة هي س "+N("+ 7")+"."},
+    {q:"قاعدة دالة: المخرجة = "+N("2 ×")+" المدخلة "+N("+ 1")+". ما مخرجة المدخلة "+N("6")+"؟", opts:[N("12"),N("13"),N("14"),N("9")], a:1,
+     exp:N("2 × 6 + 1 = 13")+"."}
+  ]},
+{ id:2, title:"الإحصاء والتمثيلات البيانية", intro:"اجمعي البيانات ومثّليها بالأعمدة والخطوط والقطاعات، واحسبي الوسط والوسيط والمنوال والمدى.",
+  summary:[
+    ["التمثيل بالأعمدة","يقارن بين فئات مختلفة بأعمدة أطوالها بحسب القيم."],
+    ["التمثيل بالخطوط","يُظهر تغيّر البيانات عبر الزمن، مثل درجات الحرارة خلال أيام."],
+    ["القطاعات الدائرية","تُظهر أجزاء الكل؛ فالنصف "+N("50%")+" والربع "+N("25%")+" من الدائرة."],
+    ["الوسط الحسابي","مجموع القيم مقسومًا على عددها."],
+    ["الوسيط والمنوال","الوسيط القيمة الوسطى بعد الترتيب، والمنوال القيمة الأكثر تكرارًا."],
+    ["المدى","الفرق بين أكبر قيمة وأصغر قيمة في البيانات."]
+  ],
+  example:{ q:"درجات صبا في خمسة اختبارات قصيرة: "+N("8 ، 10 ، 7 ، 10 ، 10")+". أوجدي الوسط الحسابي والوسيط والمنوال والمدى.",
+    steps:["الوسط الحسابي = المجموع ÷ العدد = "+N("(8 + 10 + 7 + 10 + 10) ÷ 5 = 45 ÷ 5 = 9")+".",
+           "رتّبي القيم: "+N("7 ، 8 ، 10 ، 10 ، 10")+"، فالقيمة الوسطى (الوسيط) هي "+N("10")+".",
+           "المنوال هو الأكثر تكرارًا: "+N("10")+" تكررت ثلاث مرات.",
+           "المدى = أكبر قيمة − أصغر قيمة = "+N("10 − 7 = 3")+"."],
+    ans:"الوسط 9، والوسيط 10، والمنوال 10، والمدى 3." },
+  extra:'<h3>مثال على التمثيل بالأعمدة: كتب قرأتها صبا</h3><div class="bars" aria-label="رسم أعمدة: السبت 5، الأحد 8، الاثنين 6، الثلاثاء 8">'
+    +'<div class="col"><span>5</span><i style="height:62%"></i><span>السبت</span></div>'
+    +'<div class="col"><span>8</span><i style="height:100%"></i><span>الأحد</span></div>'
+    +'<div class="col"><span>6</span><i style="height:75%"></i><span>الاثنين</span></div>'
+    +'<div class="col"><span>8</span><i style="height:100%"></i><span>الثلاثاء</span></div></div>'
+    +'<p style="text-align:center;font-weight:700">أطول عمودين هما الأحد والثلاثاء، فقد قرأت صبا فيهما أكبر عدد من الكتب.</p>',
+  questions:[
+    {q:"ما الوسط الحسابي للقيم: "+N("4 ، 6 ، 8 ، 10")+"؟", opts:[N("6"),N("7"),N("8"),N("28")], a:1,
+     exp:"المجموع "+N("28")+" ÷ العدد "+N("4")+" = "+N("7")+"."},
+    {q:"ما وسيط القيم: "+N("12 ، 5 ، 9 ، 7 ، 10")+"؟", opts:[N("7"),N("10"),N("9"),N("5")], a:2,
+     exp:"بعد الترتيب: "+N("5 ، 7 ، 9 ، 10 ، 12")+"، والقيمة الوسطى هي "+N("9")+"."},
+    {q:"ما منوال القيم: "+N("4 ، 7 ، 7 ، 9 ، 7 ، 10")+"؟", opts:[N("4"),N("9"),N("10"),N("7")], a:3,
+     exp:"القيمة "+N("7")+" هي الأكثر تكرارًا (ثلاث مرات)."},
+    {q:"ما مدى القيم: "+N("15 ، 8 ، 20 ، 11")+"؟", opts:[N("12"),N("20"),N("8"),N("11")], a:0,
+     exp:"المدى = "+N("20 − 8 = 12")+"."},
+    {q:"في رسم الأعمدة أعلاه، في أي يومين قرأت صبا أكبر عدد من الكتب؟", opts:["السبت والاثنين","الأحد والثلاثاء","السبت والأحد","الاثنين والثلاثاء"], a:1,
+     exp:"عمودا الأحد والثلاثاء هما الأطول، وكل منهما "+N("8")+" كتب."},
+    {q:"في قطاع دائري، يمثل نشاطٌ ما "+N("25%")+" من "+N("40")+" طالبة. كم طالبة تمارس هذا النشاط؟", opts:[N("25"),N("20"),N("10"),N("15")], a:2,
+     exp:N("25%")+" تعني الربع، وربع "+N("40")+" يساوي "+N("10")+" طالبات."}
+  ]},
+{ id:3, title:"العمليات على الكسور العشرية", intro:"قرّبي الكسور العشرية واجمعيها واطرحيها واضربيها واقسميها بثقة ودقة.",
+  summary:[
+    ["التقريب","انظري إلى الرقم الذي بعد المنزلة المطلوبة: إن كان "+N("5")+" أو أكثر زيدي واحدًا."],
+    ["الجمع والطرح","رتّبي الفاصلتين العشريتين فوق بعضهما، وأضيفي أصفارًا عند الحاجة."],
+    ["الضرب","اضربي كأعداد كلية، ثم ضعي الفاصلة بحيث يساوي عدد المنازل مجموع منازل العددين."],
+    ["القسمة على عدد كلي","اقسمي كالمعتاد وارفعي الفاصلة العشرية إلى الناتج في مكانها."],
+    ["القسمة على كسر عشري","حرّكي الفاصلة في المقسوم عليه والمقسوم معًا حتى يصبح المقسوم عليه عددًا كليًا."],
+    ["التقدير","قرّبي الأعداد أولًا لتتأكدي أن ناتجكِ معقول."]
+  ],
+  example:{ q:"احسبي: "+N("6.48 ÷ 0.8")+".",
+    steps:["حرّكي الفاصلة منزلة واحدة إلى اليمين في العددين: تصبح المسألة "+N("64.8 ÷ 8")+".",
+           "اقسمي: "+N("64 ÷ 8 = 8")+"، ثم "+N("0.8 ÷ 8 = 0.1")+".",
+           "اجمعي: "+N("8 + 0.1 = 8.1")+".",
+           "تحققي بالضرب: "+N("8.1 × 0.8 = 6.48")+" ✓."],
+    ans:"الناتج 8.1." },
+  questions:[
+    {q:"قرّبي "+N("4.678")+" إلى أقرب جزء من مئة.", opts:[N("4.67"),N("4.68"),N("4.6"),N("4.7")], a:1,
+     exp:"رقم الأجزاء من ألف هو "+N("8")+" وهو أكبر من "+N("5")+"، فنزيد منزلة المئة: "+N("4.68")+"."},
+    {q:"ما ناتج: "+N("12.45 + 3.8")+"؟", opts:[N("15.53"),N("16.25"),N("12.83"),N("16.53")], a:1,
+     exp:"رتّبي الفاصلتين: "+N("12.45 + 3.80 = 16.25")+"."},
+    {q:"ما ناتج: "+N("9.6 − 4.75")+"؟", opts:[N("5.15"),N("4.85"),N("5.85"),N("4.15")], a:1,
+     exp:N("9.60 − 4.75 = 4.85")+"."},
+    {q:"ما ناتج: "+N("1.25 × 4")+"؟", opts:[N("4.25"),N("5"),N("5.25"),N("0.5")], a:1,
+     exp:N("125 × 4 = 500")+"، وبمنزلتين عشريتين يصبح الناتج "+N("5.00 = 5")+"."},
+    {q:"ما ناتج: "+N("7.2 ÷ 0.8")+"؟", opts:[N("0.9"),N("9"),N("8"),N("90")], a:1,
+     exp:"حرّكي الفاصلة: "+N("72 ÷ 8 = 9")+"."},
+    {q:"اشترت صبا "+N("3")+" دفاتر، ثمن الدفتر الواحد "+N("4.75")+" ريالات. كم دفعت؟", opts:[N("12.25 ريالًا"),N("14.25 ريالًا"),N("7.75 ريالات"),N("14.75 ريالًا")], a:1,
+     exp:N("4.75 × 3 = 14.25")+" ريالًا."}
+  ]},
+{ id:4, title:"الكسور الاعتيادية والكسور العشرية", intro:"حوّلي بين الكسور الاعتيادية والعشرية، وقارني بينها ورتّبيها بسهولة.",
+  summary:[
+    ["من اعتيادي إلى عشري","اقسمي البسط على المقام، أو اجعلي المقام "+N("10")+" أو "+N("100")+" أو "+N("1000")+"."],
+    ["من عشري إلى اعتيادي","اكتبي العدد بحسب منزلته: "+N("0.6 = 6/10")+" ثم بسّطي إلى "+N("3/5")+"."],
+    ["التبسيط","اقسمي البسط والمقام على العامل المشترك الأكبر."],
+    ["المقارنة","حوّلي الكسرين إلى الصورة نفسها (عشرية مثلًا) ثم قارني."],
+    ["الترتيب","حوّلي جميع الأعداد إلى كسور عشرية، ثم رتّبيها تصاعديًا أو تنازليًا."],
+    ["الأعداد الكسرية","العدد الكسري يجمع عددًا كليًا وكسرًا، مثل "+N("1.25 = 1 1/4")+"."]
+  ],
+  example:{ q:"رتّبي تصاعديًا: "+N("3/5 ، 0.55 ، 7/10")+".",
+    steps:["حوّلي الكسور الاعتيادية إلى عشرية: "+N("3/5 = 6/10 = 0.6")+"، و"+N("7/10 = 0.7")+".",
+           "أصبحت الأعداد: "+N("0.6 ، 0.55 ، 0.7")+".",
+           "قارني منزلة الأجزاء من عشرة ثم المئة: "+N("0.55 < 0.6 < 0.7")+"."],
+    ans:"الترتيب التصاعدي: 0.55 ، 3/5 ، 7/10." },
+  questions:[
+    {q:"اكتبي الكسر "+N("3/4")+" على صورة كسر عشري.", opts:[N("0.34"),N("0.75"),N("0.43"),N("0.7")], a:1,
+     exp:N("3 ÷ 4 = 0.75")+"."},
+    {q:"اكتبي "+N("0.6")+" على صورة كسر اعتيادي في أبسط صورة.", opts:[N("6/10"),N("3/5"),N("1/6"),N("5/3")], a:1,
+     exp:N("0.6 = 6/10")+"، وبالتبسيط بقسمة البسط والمقام على "+N("2")+" نحصل على "+N("3/5")+"."},
+    {q:"أيهما أكبر: "+N("5/8")+" أم "+N("0.7")+"؟", opts:[N("5/8"),N("0.7"),"متساويان",N("5/8")+" أكبر بمرتين"], a:1,
+     exp:N("5/8 = 0.625")+" وهو أصغر من "+N("0.7")+"، إذن "+N("0.7")+" هو الأكبر."},
+    {q:"ما الترتيب التصاعدي الصحيح للأعداد: "+N("0.5 ، 2/5 ، 3/4")+"؟",
+     opts:[N("2/5 ، 0.5 ، 3/4"),N("0.5 ، 2/5 ، 3/4"),N("3/4 ، 0.5 ، 2/5"),N("2/5 ، 3/4 ، 0.5")], a:0,
+     exp:N("2/5 = 0.4")+" و"+N("3/4 = 0.75")+"، فيكون الترتيب: "+N("0.4 < 0.5 < 0.75")+"."},
+    {q:"اكتبي الكسر "+N("7/20")+" على صورة كسر عشري.", opts:[N("0.72"),N("0.35"),N("0.27"),N("3.5")], a:1,
+     exp:"اضربي البسط والمقام في "+N("5")+" ليصبح المقام "+N("100")+": "+N("35/100 = 0.35")+"."},
+    {q:"اكتبي "+N("1.25")+" على صورة عدد كسري في أبسط صورة.", opts:[N("1 1/4"),N("1 25/10"),N("1 2/5"),N("1 1/25")], a:0,
+     exp:N("0.25 = 25/100 = 1/4")+"، إذن العدد هو "+N("1 1/4")+"."}
+  ]},
+{ id:5, title:"القياس: الطول والكتلة والسعة", intro:"حوّلي بين وحدات النظام المتري للطول والكتلة والسعة بخطوات ثابتة وواثقة.",
+  summary:[
+    ["وحدات الطول","كيلومتر ← متر ← سنتيمتر ← مليمتر، وكل خطوة × "+N("1000")+" أو × "+N("100")+" أو × "+N("10")+" بحسب الوحدة."],
+    ["أهم تحويلات الطول",N("1")+" كم = "+N("1000")+" م، و"+N("1")+" م = "+N("100")+" سم، و"+N("1")+" سم = "+N("10")+" مم."],
+    ["وحدات الكتلة",N("1")+" طن = "+N("1000")+" كجم، و"+N("1")+" كجم = "+N("1000")+" جم."],
+    ["وحدات السعة",N("1")+" لتر = "+N("1000")+" مللتر."],
+    ["إلى وحدة أصغر","اضربي (حرّكي الفاصلة إلى اليمين). مثال: "+N("3.5")+" كم = "+N("3500")+" م."],
+    ["إلى وحدة أكبر","اقسمي (حرّكي الفاصلة إلى اليسار). مثال: "+N("450")+" سم = "+N("4.5")+" م."]
+  ],
+  example:{ q:"حوّلي "+N("2.4")+" كيلوجرام إلى جرامات، ثم حوّلي "+N("1600")+" مللتر إلى لترات.",
+    steps:["من الكيلوجرام إلى الجرام ننتقل إلى وحدة أصغر، فنضرب في "+N("1000")+": "+N("2.4 × 1000 = 2400")+" جم.",
+           "من المللتر إلى اللتر ننتقل إلى وحدة أكبر، فنقسم على "+N("1000")+": "+N("1600 ÷ 1000 = 1.6")+" لتر."],
+    ans:"2.4 كجم = 2400 جم، و1600 مللتر = 1.6 لتر." },
+  extra:'<h3>سلّم التحويل في النظام المتري</h3>'
+    +'<div class="ladder"><span class="u">كيلومتر</span><span class="arr">×1000 ←</span><span class="u">متر</span><span class="arr">×100 ←</span><span class="u">سنتيمتر</span><span class="arr">×10 ←</span><span class="u">مليمتر</span></div>'
+    +'<div class="ladder"><span class="u">طن</span><span class="arr">×1000 ←</span><span class="u">كيلوجرام</span><span class="arr">×1000 ←</span><span class="u">جرام</span></div>'
+    +'<div class="ladder"><span class="u">لتر</span><span class="arr">×1000 ←</span><span class="u">مللتر</span></div>'
+    +'<p style="text-align:center;font-weight:700">عند الرجوع إلى وحدة أكبر اقسمي على العدد نفسه.</p>',
+  questions:[
+    {q:"حوّلي: "+N("3.5")+" كيلومتر = ؟ متر", opts:[N("350"),N("3500"),N("35"),N("35000")], a:1,
+     exp:N("3.5 × 1000 = 3500")+" متر."},
+    {q:"حوّلي: "+N("450")+" سنتيمترًا = ؟ متر", opts:[N("45"),N("0.45"),N("4.5"),N("4500")], a:2,
+     exp:N("450 ÷ 100 = 4.5")+" متر."},
+    {q:"حوّلي: "+N("2.75")+" كيلوجرام = ؟ جرام", opts:[N("275"),N("2750"),N("27.5"),N("27500")], a:1,
+     exp:N("2.75 × 1000 = 2750")+" جرامًا."},
+    {q:"حوّلي: "+N("1.6")+" لتر = ؟ مللتر", opts:[N("16"),N("160"),N("1600"),N("16000")], a:2,
+     exp:N("1.6 × 1000 = 1600")+" مللتر."},
+    {q:"طول شريط "+N("5")+" أمتار و"+N("20")+" سنتيمترًا. كم طوله بالسنتيمترات؟", opts:[N("520"),N("5020"),N("70"),N("25")], a:0,
+     exp:N("5")+" أمتار = "+N("500")+" سم، و"+N("500 + 20 = 520")+" سم."},
+    {q:"سعة قارورة "+N("750")+" مللترًا. كم لترًا في "+N("4")+" قارورات؟", opts:[N("30"),N("3"),N("0.3"),N("7.5")], a:1,
+     exp:N("750 × 4 = 3000")+" مللتر = "+N("3")+" لترات."}
+  ]}
+];
+
+var EXAM_BY_CHAPTER = [
+ [ {q:"ما العدد التالي في النمط: "+N("5 ، 10 ، 20 ، 40 ، …")+"؟", opts:[N("45"),N("60"),N("80"),N("100")], a:2, exp:"القاعدة الضرب في "+N("2")+" كل مرة: "+N("40 × 2 = 80")+"."},
+   {q:"ما قيمة "+N("3³")+"؟", opts:[N("9"),N("27"),N("6"),N("33")], a:1, exp:N("3³ = 3 × 3 × 3 = 27")+"."},
+   {q:"ما قيمة العبارة: "+N("20 − 4 × 3")+"؟", opts:[N("48"),N("8"),N("12"),N("16")], a:1, exp:"الضرب أولًا: "+N("4 × 3 = 12")+" ثم "+N("20 − 12 = 8")+"."},
+   {q:"قاعدة دالة: المخرجة = المدخلة "+N("+ 9")+". ما مخرجة المدخلة "+N("7")+"؟", opts:[N("14"),N("63"),N("16"),N("2")], a:2, exp:N("7 + 9 = 16")+"."} ],
+ [ {q:"ما الوسط الحسابي للقيم: "+N("6 ، 8 ، 10 ، 12")+"؟", opts:[N("8"),N("9"),N("10"),N("36")], a:1, exp:"المجموع "+N("36")+" ÷ "+N("4")+" = "+N("9")+"."},
+   {q:"ما وسيط القيم: "+N("4 ، 9 ، 6 ، 11 ، 7")+"؟", opts:[N("6"),N("9"),N("7"),N("11")], a:2, exp:"بعد الترتيب: "+N("4 ، 6 ، 7 ، 9 ، 11")+"، والوسيط "+N("7")+"."},
+   {q:"ما منوال القيم: "+N("2 ، 5 ، 5 ، 8 ، 5 ، 9")+"؟", opts:[N("2"),N("8"),N("9"),N("5")], a:3, exp:"القيمة "+N("5")+" تكررت ثلاث مرات، فهي المنوال."},
+   {q:"ما مدى القيم: "+N("7 ، 13 ، 18 ، 10")+"؟", opts:[N("11"),N("18"),N("7"),N("25")], a:0, exp:"المدى = "+N("18 − 7 = 11")+"."} ],
+ [ {q:"قرّبي "+N("7.254")+" إلى أقرب جزء من عشرة.", opts:[N("7.2"),N("7.3"),N("7.25"),N("8")], a:1, exp:"رقم الأجزاء من مئة هو "+N("5")+"، فنزيد منزلة العشرة: "+N("7.3")+"."},
+   {q:"ما ناتج: "+N("5.75 + 2.6")+"؟", opts:[N("7.35"),N("8.35"),N("8.81"),N("7.81")], a:1, exp:N("5.75 + 2.60 = 8.35")+"."},
+   {q:"ما ناتج: "+N("0.9 × 0.6")+"؟", opts:[N("5.4"),N("0.54"),N("0.45"),N("54")], a:1, exp:N("9 × 6 = 54")+"، وبمنزلتين عشريتين: "+N("0.54")+"."},
+   {q:"ما ناتج: "+N("4.8 ÷ 0.6")+"؟", opts:[N("0.8"),N("80"),N("8"),N("6")], a:2, exp:"حرّكي الفاصلة: "+N("48 ÷ 6 = 8")+"."} ],
+ [ {q:"اكتبي الكسر "+N("1/5")+" على صورة كسر عشري.", opts:[N("0.15"),N("0.5"),N("0.2"),N("0.02")], a:2, exp:N("1 ÷ 5 = 0.2")+"."},
+   {q:"اكتبي "+N("0.45")+" على صورة كسر اعتيادي في أبسط صورة.", opts:[N("45/10"),N("9/20"),N("4/5"),N("9/25")], a:1, exp:N("0.45 = 45/100")+"، وبالتبسيط على "+N("5")+" نحصل على "+N("9/20")+"."},
+   {q:"أيهما أكبر: "+N("2/3")+" أم "+N("0.65")+"؟", opts:[N("0.65"),N("2/3"),"متساويان","لا يمكن المقارنة"], a:1, exp:N("2/3 ≈ 0.667")+" وهو أكبر من "+N("0.65")+"."},
+   {q:"ما الترتيب التنازلي الصحيح للأعداد: "+N("0.9 ، 4/5 ، 7/10")+"؟",
+     opts:[N("7/10 ، 4/5 ، 0.9"),N("0.9 ، 7/10 ، 4/5"),N("0.9 ، 4/5 ، 7/10"),N("4/5 ، 0.9 ، 7/10")], a:2,
+     exp:N("4/5 = 0.8")+" و"+N("7/10 = 0.7")+"، فالتنازلي: "+N("0.9 > 0.8 > 0.7")+"."} ],
+ [ {q:"حوّلي: "+N("6")+" كيلومترات = ؟ متر", opts:[N("600"),N("6000"),N("60"),N("60000")], a:1, exp:N("6 × 1000 = 6000")+" متر."},
+   {q:"حوّلي: "+N("8500")+" جرام = ؟ كيلوجرام", opts:[N("85"),N("0.85"),N("8.5"),N("850")], a:2, exp:N("8500 ÷ 1000 = 8.5")+" كيلوجرام."},
+   {q:"حوّلي: "+N("3.25")+" لترات = ؟ مللتر", opts:[N("325"),N("3250"),N("32.5"),N("32500")], a:1, exp:N("3.25 × 1000 = 3250")+" مللترًا."},
+   {q:"حوّلي: "+N("1.45")+" متر = ؟ سنتيمتر", opts:[N("14.5"),N("1450"),N("145"),N("1045")], a:2, exp:N("1.45 × 100 = 145")+" سنتيمترًا."} ]
+];
+/* خلط أسئلة الاختبار بحيث تتناوب الفصول */
+var EXAM = [];
+for (var r=0;r<4;r++) for (var c=0;c<5;c++){
+  var item = EXAM_BY_CHAPTER[c][r]; item.chapter = CHAPTERS[c].title; EXAM.push(item);
+}
+
+/* ---------- الحفظ على الجهاز ---------- */
+var KEY = "saba-alzahrani-math-grade6-sem1-v1";
+var state = { answers:{}, best:null, attempts:0 };
+try {
+  var saved = JSON.parse(localStorage.getItem(KEY) || "null");
+  if (saved && typeof saved === "object") state = saved;
+  if (!state.answers) state.answers = {};
+} catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+var PRAISE = ["أحسنتِ يا صبا! 🌟","رائعة يا عبقرية الرياضيات! 🎉","إجابة صحيحة، واصلي التألق يا صبا! ✨","ممتازة! عقلكِ اللامع يبهرنا يا صبا 💡"];
+function starsFor(correct, done){
+  if (!done) return 0;
+  if (correct >= 6) return 3;
+  if (correct >= 4) return 2;
+  if (correct >= 2) return 1;
+  return 0;
+}
+function chapterStats(ch){
+  var ans = state.answers[ch.id] || {}, answered=0, correct=0;
+  ch.questions.forEach(function(q,i){
+    if (ans[i] !== undefined){ answered++; if (ans[i] === q.a) correct++; }
+  });
+  return {answered:answered, correct:correct, done:answered===ch.questions.length,
+          stars:starsFor(correct, answered===ch.questions.length)};
+}
+function totals(){
+  var answered=0, correct=0, stars=0;
+  CHAPTERS.forEach(function(ch){ var s=chapterStats(ch); answered+=s.answered; correct+=s.correct; stars+=s.stars; });
+  return {answered:answered, correct:correct, stars:stars, points:correct*10};
+}
+function refreshStats(){
+  var t = totals();
+  document.getElementById("stPoints").textContent = t.points;
+  document.getElementById("stStars").textContent = t.stars + " / 15";
+  document.getElementById("stBest").textContent = state.best ? (state.best.score + " / 20") : "—";
+  document.getElementById("progText").textContent = t.answered + " من 30 تدريبًا";
+  document.getElementById("progBar").style.width = (t.answered/30*100) + "%";
+  CHAPTERS.forEach(function(ch){
+    var s = chapterStats(ch);
+    var foot = document.getElementById("foot-"+ch.id);
+    if (foot){
+      var st = "";
+      for (var i=0;i<3;i++) st += i < s.stars ? "★" : '<span class="off">★</span>';
+      foot.innerHTML = '<span>تقدّمكِ في هذا الفصل: '+s.answered+' من 6 تدريبات · الصحيحة: '+s.correct+'</span>'
+        + '<span class="st" aria-label="نجوم الفصل '+s.stars+' من 3">'+st+'</span>'
+        + (s.done ? '<span>'+(s.correct===6 ? "أتقنتِ الفصل كاملًا يا صبا، فخورة بكِ! 🏆" : "أنهيتِ الفصل يا صبا، راجعي الشرح لتتقنيه أكثر 💪")+'</span>' : '');
+    }
+    var navDone = document.getElementById("navdone-"+ch.id);
+    if (navDone) navDone.textContent = s.done ? "✓" : "";
+  });
+  var note = document.getElementById("examBestNote");
+  note.textContent = state.best
+    ? "أفضل نتيجة سابقة لكِ يا صبا: " + state.best.score + " من 20 (" + state.best.percent + "%). هل تتفوقين عليها اليوم؟"
+    : "";
+  var certScore = document.getElementById("certScore");
+  var btnCert = document.getElementById("btnCert");
+  if (state.best){
+    certScore.textContent = "نتيجتها في الاختبار الشامل: " + state.best.score + " من 20 (" + state.best.percent + "%)";
+    btnCert.disabled = false;
+  } else {
+    certScore.textContent = "أنهي الاختبار الشامل لتظهر نتيجتكِ هنا يا صبا";
+    btnCert.disabled = true;
+  }
+}
+
+/* ---------- بناء الفصول ---------- */
+var nav = document.getElementById("chapNav");
+CHAPTERS.forEach(function(ch){
+  var a = document.createElement("a");
+  a.href = "#chapter-"+ch.id;
+  a.innerHTML = "الفصل " + ch.id + ": " + ch.title.split(":")[0] + ' <span class="done" id="navdone-'+ch.id+'"></span>';
+  nav.appendChild(a);
+});
+var examLink = document.createElement("a"); examLink.href="#exam"; examLink.textContent="الاختبار الشامل 🏆"; nav.appendChild(examLink);
+var certLink = document.createElement("a"); certLink.href="#certificate"; certLink.textContent="شهادتي 🎓"; nav.appendChild(certLink);
+
+var container = document.getElementById("chapters");
+CHAPTERS.forEach(function(ch){
+  var sec = document.createElement("section");
+  sec.className = "chapter c"+ch.id; sec.id = "chapter-"+ch.id;
+  var html = '<div class="ch-head"><div class="k">الفصل '+ch.id+' من 5</div><h2>'+ch.title+'</h2><p>'+ch.intro+'</p></div><div class="ch-body">';
+  html += "<h3>ملخص مركّز يا صبا 📌</h3><div class=\"summary\">";
+  ch.summary.forEach(function(s){ html += '<div class="sum-card"><b>'+s[0]+'</b>'+s[1]+'</div>'; });
+  html += "</div>";
+  if (ch.extra) html += ch.extra;
+  html += '<h3>مثال محلول خطوة بخطوة ✏️</h3><div class="example"><div class="q">'+ch.example.q+'</div><ol>';
+  ch.example.steps.forEach(function(s){ html += "<li>"+s+"</li>"; });
+  html += '</ol><div class="ans">الإجابة: '+ch.example.ans+"</div></div>";
+  html += "<h3>تدريباتكِ يا صبا — كل إجابة صحيحة بعشر نقاط ⭐</h3>";
+  ch.questions.forEach(function(q,i){
+    html += '<div class="q-card" id="q-'+ch.id+'-'+i+'"><div class="qt"><span class="qn">'+(i+1)+'</span>'+q.q+'</div><div class="opts">';
+    q.opts.forEach(function(o,j){
+      html += '<button class="opt" data-ch="'+ch.id+'" data-q="'+i+'" data-o="'+j+'">'+o+"</button>";
+    });
+    html += '</div><div class="feedback" id="fb-'+ch.id+'-'+i+'"></div></div>';
+  });
+  html += '<div class="ch-foot" id="foot-'+ch.id+'"></div></div>';
+  sec.innerHTML = html;
+  container.appendChild(sec);
+});
+
+function paintAnswer(chId, qIdx){
+  var ch = CHAPTERS[chId-1], q = ch.questions[qIdx];
+  var chosen = (state.answers[chId]||{})[qIdx];
+  if (chosen === undefined) return;
+  var card = document.getElementById("q-"+chId+"-"+qIdx);
+  card.querySelectorAll(".opt").forEach(function(btn){
+    var j = +btn.getAttribute("data-o");
+    btn.disabled = true;
+    if (j === q.a) btn.classList.add("correct");
+    else if (j === chosen) btn.classList.add("wrong");
+  });
+  var fb = document.getElementById("fb-"+chId+"-"+qIdx);
+  var ok = chosen === q.a;
+  fb.className = "feedback show " + (ok ? "ok" : "no");
+  fb.innerHTML = (ok ? PRAISE[(chId+qIdx)%PRAISE.length] + " زادت نقاطكِ عشر نقاط."
+                     : "لا بأس يا صبا، المحاولة طريق الإتقان. الإجابة الصحيحة مظللة بالأخضر.")
+    + '<span class="exp">الشرح: '+q.exp+"</span>";
+}
+container.addEventListener("click", function(e){
+  var btn = e.target.closest(".opt");
+  if (!btn || btn.disabled) return;
+  var chId = +btn.getAttribute("data-ch"), qIdx = +btn.getAttribute("data-q"), o = +btn.getAttribute("data-o");
+  if (!state.answers[chId]) state.answers[chId] = {};
+  if (state.answers[chId][qIdx] !== undefined) return;
+  state.answers[chId][qIdx] = o;
+  save(); paintAnswer(chId, qIdx); refreshStats();
+});
+CHAPTERS.forEach(function(ch){ ch.questions.forEach(function(q,i){ paintAnswer(ch.id,i); }); });
+
+/* ---------- الاختبار الشامل ---------- */
+var exam = { active:false, idx:0, answers:new Array(20).fill(null), left:20*60, timer:null };
+var $ = function(id){ return document.getElementById(id); };
+function fmtTime(s){ var m=Math.floor(s/60), r=s%60; return (m<10?"0":"")+m+":"+(r<10?"0":"")+r; }
+function renderExamQ(){
+  var q = EXAM[exam.idx];
+  var answered = exam.answers.filter(function(x){return x!==null;}).length;
+  $("examQInfo").textContent = "السؤال " + (exam.idx+1) + " من 20 · أجبتِ عن " + answered + " · " + q.chapter;
+  $("examBar").style.width = (answered/20*100) + "%";
+  $("examQText").innerHTML = '<span class="qn">'+(exam.idx+1)+"</span>" + q.q;
+  var box = $("examOpts"); box.innerHTML = "";
+  q.opts.forEach(function(o,j){
+    var b = document.createElement("button");
+    b.className = "opt" + (exam.answers[exam.idx]===j ? " correct" : "");
+    b.innerHTML = o;
+    b.onclick = function(){ exam.answers[exam.idx]=j; $("examWarn").textContent=""; renderExamQ(); };
+    box.appendChild(b);
+  });
+  $("btnPrev").disabled = exam.idx===0;
+  $("btnNext").disabled = exam.idx===19;
+}
+function startExam(){
+  exam = { active:true, idx:0, answers:new Array(20).fill(null), left:20*60, timer:null };
+  $("examStart").classList.add("hidden");
+  $("examResult").classList.add("hidden");
+  $("examPlay").classList.remove("hidden");
+  $("examWarn").textContent = "";
+  var t = $("examTimer"); t.textContent = fmtTime(exam.left); t.classList.remove("warn");
+  renderExamQ();
+  exam.timer = setInterval(function(){
+    exam.left--;
+    t.textContent = fmtTime(Math.max(exam.left,0));
+    if (exam.left <= 300) t.classList.add("warn");
+    if (exam.left <= 0) finishExam(true);
+  }, 1000);
+}
+function finishExam(timeUp){
+  if (!exam.active) return;
+  exam.active = false;
+  clearInterval(exam.timer);
+  var score = 0;
+  EXAM.forEach(function(q,i){ if (exam.answers[i]===q.a) score++; });
+  var percent = Math.round(score/20*100);
+  state.attempts = (state.attempts||0) + 1;
+  var isBest = !state.best || score > state.best.score;
+  if (isBest) state.best = { score:score, percent:percent, date:new Date().toISOString() };
+  save();
+  var msg = percent>=90 ? "مذهلة يا صبا! عبقرية رياضيات بحق 🏆"
+          : percent>=75 ? "أحسنتِ يا صبا، نتيجة تليق بذكائكِ 🌟"
+          : percent>=50 ? "جهد طيب يا صبا، وبمراجعة الشرح ستصلين للقمة 💪"
+          : "لا تستسلمي يا صبا، راجعي الفصول وحاولي من جديد، فأنتِ قادرة 🌱";
+  var html = '<div class="result"><div style="font-weight:900">'+(timeUp?"انتهى الوقت يا صبا! ":"")+'نتيجتكِ في الاختبار الشامل</div>'
+    + '<div class="big">'+score+' / 20</div><div style="font-weight:900;font-size:1.2rem">'+percent+'%</div>'
+    + '<p style="font-weight:800">'+msg+'</p>'
+    + (isBest ? '<p style="font-weight:900;color:var(--gold)">هذه أفضل نتيجة لكِ حتى الآن يا صبا 🎉</p>' : '')
+    + '<p>شهادتكِ جاهزة أسفل الصفحة باسمكِ ونتيجتكِ.</p>'
+    + '<button class="btn" id="btnRetake">حاولي من جديد يا صبا</button></div><div class="review"><h3 style="color:var(--indigo)">تصحيح إجاباتكِ مع الشرح</h3>';
+  EXAM.forEach(function(q,i){
+    var ok = exam.answers[i]===q.a;
+    html += '<div class="r-item '+(ok?"ok":"no")+'"><b>'+(i+1)+'. '+(ok?"✓ صحيحة":"✗ "+(exam.answers[i]===null?"لم تجيبي":"غير صحيحة"))+'</b> — '+q.q
+      + '<br>إجابتكِ: '+(exam.answers[i]===null?"—":q.opts[exam.answers[i]])
+      + '<br>الإجابة الصحيحة: <b>'+q.opts[q.a]+'</b>'
+      + '<br><span style="color:var(--muted)">الشرح: '+q.exp+'</span></div>';
+  });
+  html += "</div>";
+  $("examPlay").classList.add("hidden");
+  var res = $("examResult");
+  res.innerHTML = html; res.classList.remove("hidden");
+  $("btnRetake").onclick = startExam;
+  refreshStats();
+  res.scrollIntoView({behavior:"smooth", block:"start"});
+}
+$("btnStartExam").onclick = startExam;
+$("btnPrev").onclick = function(){ if (exam.idx>0){ exam.idx--; renderExamQ(); } };
+$("btnNext").onclick = function(){ if (exam.idx<19){ exam.idx++; renderExamQ(); } };
+$("btnSubmit").onclick = function(){
+  var missing = exam.answers.filter(function(x){return x===null;}).length;
+  if (missing > 0 && !$("btnSubmit").dataset.confirm){
+    $("examWarn").textContent = "تنبيه يا صبا: بقي " + missing + " سؤالًا دون إجابة. اضغطي «تسليم الاختبار» مرة أخرى للتسليم على أي حال.";
+    $("btnSubmit").dataset.confirm = "1";
+    setTimeout(function(){ delete $("btnSubmit").dataset.confirm; }, 6000);
+    return;
+  }
+  delete $("btnSubmit").dataset.confirm;
+  finishExam(false);
+};
+
+/* ---------- الشهادة ---------- */
+$("btnCert").onclick = function(){
+  if (!state.best) return;
+  var cv = document.createElement("canvas"); cv.width = 1600; cv.height = 1130;
+  var x = cv.getContext("2d");
+  var g = x.createLinearGradient(0,0,1600,1130);
+  g.addColorStop(0,"#fdf8e7"); g.addColorStop(1,"#efeafd");
+  x.fillStyle = g; x.fillRect(0,0,1600,1130);
+  x.strokeStyle = "#c99700"; x.lineWidth = 10; x.strokeRect(40,40,1520,1050);
+  x.lineWidth = 3; x.strokeRect(70,70,1460,990);
+  x.textAlign = "center"; x.direction = "rtl";
+  x.fillStyle = "#e9a813"; x.font = "70px Cairo, sans-serif";
+  x.fillText("★ ★ ★", 800, 190);
+  x.fillStyle = "#4b2fb3"; x.font = "900 96px Cairo, sans-serif";
+  x.fillText("شهادة تقدير", 800, 320);
+  x.fillStyle = "#241b4d"; x.font = "48px Tajawal, sans-serif";
+  x.fillText("تُمنح هذه الشهادة إلى عبقرية الرياضيات", 800, 430);
+  x.fillStyle = "#b97e00"; x.font = "900 120px Cairo, sans-serif";
+  x.fillText("صبا الزهراني", 800, 590);
+  x.fillStyle = "#241b4d"; x.font = "46px Tajawal, sans-serif";
+  x.fillText("لتميّزها في مراجعة رياضيات الصف السادس الابتدائي — الفصل الدراسي الأول", 800, 700);
+  x.font = "800 58px Cairo, sans-serif"; x.fillStyle = "#0e7c86";
+  x.fillText("نتيجتها في الاختبار الشامل: " + state.best.score + " من 20 (" + state.best.percent + "%)", 800, 810);
+  x.fillStyle = "#5d5680"; x.font = "40px Tajawal, sans-serif";
+  var d = new Date(state.best.date || Date.now());
+  x.fillText(d.toLocaleDateString("ar-SA-u-ca-gregory", {year:"numeric",month:"long",day:"numeric"}), 800, 920);
+  x.fillStyle = "#e9a813"; x.font = "60px Cairo, sans-serif";
+  x.fillText("★ ★ ★", 800, 1020);
+  cv.toBlob(function(blob){
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "شهادة-صبا-الزهراني.png";
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  }, "image/png");
+};
+
+/* ---------- تصفير التقدم ---------- */
+$("btnReset").onclick = function(){
+  var b = $("btnReset");
+  if (!b.dataset.confirm){
+    b.dataset.confirm = "1";
+    b.textContent = "متأكدة يا صبا؟ اضغطي مرة أخرى لتصفير النقاط والنجوم والنتيجة";
+    setTimeout(function(){ delete b.dataset.confirm; b.textContent = "تصفير تقدّمي والبدء من جديد"; }, 6000);
+    return;
+  }
+  delete b.dataset.confirm;
+  b.textContent = "تصفير تقدّمي والبدء من جديد";
+  state = { answers:{}, best:null, attempts:0 };
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  save();
+  CHAPTERS.forEach(function(ch){ ch.questions.forEach(function(q,i){
+    var card = document.getElementById("q-"+ch.id+"-"+i);
+    card.querySelectorAll(".opt").forEach(function(btn){ btn.disabled=false; btn.classList.remove("correct","wrong"); });
+    var fb = document.getElementById("fb-"+ch.id+"-"+i);
+    fb.className = "feedback"; fb.innerHTML = "";
+  });});
+  refreshStats();
+  window.scrollTo({top:0, behavior:"smooth"});
+};
+
+refreshStats();
+</script>
+</body>
+</html>
