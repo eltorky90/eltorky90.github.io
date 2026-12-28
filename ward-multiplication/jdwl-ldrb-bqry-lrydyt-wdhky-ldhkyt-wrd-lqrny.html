@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>جدول الضرب — عبقرية الرياضيات وذكية الذكيات ورد القرني</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f2fb; --surface:#ffffff; --surface2:#efeafd; --ink:#2b2140; --muted:#6d6486;
+    --plum:#5b2ea6; --plum-deep:#3d1d73; --coral:#ff6b5e; --teal:#0e9594; --gold:#f5b301;
+    --green:#1d9e6c; --red:#e5484d; --line:#e2dbf5; --shadow:0 10px 30px rgba(61,29,115,.12);
+    --hero-ink:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171126; --surface:#221839; --surface2:#2b1f47; --ink:#f2edff; --muted:#b7abd6;
+      --plum:#a67ef0; --plum-deep:#2a1850; --coral:#ff8577; --teal:#2fc4c2; --gold:#ffc233;
+      --green:#3ecf8e; --red:#ff7a7e; --line:#3a2a5e; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; overflow-x:clip}
+  body{overflow-x:clip}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"IBM Plex Sans Arabic",system-ui,sans-serif; font-size:17px; line-height:1.7;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  h1,h2,h3,.display{font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif; line-height:1.35; margin:0}
+  button{font-family:inherit; cursor:pointer; min-height:44px}
+  button:focus-visible, input:focus-visible, a:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 16px 64px}
+
+  /* ---------- Hero / cover ---------- */
+  .hero{
+    position:relative; overflow:hidden; color:var(--hero-ink);
+    background:linear-gradient(135deg,#3d1d73 0%,#5b2ea6 55%,#0e7c7b 130%);
+    border-radius:0 0 36px 36px; padding:44px 20px 34px; text-align:center;
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.16) 2px, transparent 2.5px);
+    background-size:34px 34px; opacity:.5; pointer-events:none;
+  }
+  .hero .signs span{
+    position:absolute; font-family:"Baloo Bhaijaan 2",sans-serif; font-weight:800;
+    color:rgba(255,255,255,.14); pointer-events:none; user-select:none; line-height:1;
+  }
+  .hero-inner{position:relative; max-width:820px; margin:0 auto}
+  .hero .kicker{
+    display:inline-block; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35);
+    padding:4px 18px; border-radius:999px; font-weight:600; font-size:15px;
+  }
+  .hero h1{font-size:clamp(34px,7vw,58px); font-weight:800; margin:14px 0 4px}
+  .hero h1 .name{color:var(--gold)}
+  .hero .sub{font-size:clamp(18px,3.4vw,24px); font-weight:600; margin:0}
+  .hero .cheer{margin:12px auto 0; max-width:640px; color:#e9e2ff; font-size:16.5px}
+  .stats{
+    position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px;
+    max-width:820px; margin:26px auto 0;
+  }
+  .stat{background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.28); border-radius:18px; padding:10px 6px}
+  .stat b{display:block; font-family:"Baloo Bhaijaan 2",sans-serif; font-size:36px; line-height:1.25; color:#fff}
+  .stat span{font-size:13.5px; color:#e9e2ff; font-weight:600}
+  .overall{position:relative; max-width:820px; margin:16px auto 0; text-align:right}
+  .overall .bar{height:14px; background:rgba(255,255,255,.22); border-radius:999px; overflow:hidden}
+  .overall .fill{height:100%; width:0; background:linear-gradient(90deg,var(--gold),var(--coral)); border-radius:999px; transition:width .6s ease}
+  .overall p{margin:6px 2px 0; font-size:14.5px; color:#e9e2ff; font-weight:600}
+
+  /* ---------- Nav ---------- */
+  nav.chips{
+    position:sticky; top:0; z-index:20; display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+    padding:14px 10px 10px; background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  }
+  nav.chips a{
+    text-decoration:none; color:var(--plum); background:var(--surface); border:2px solid var(--line);
+    font-weight:700; padding:8px 16px; border-radius:999px; min-height:44px; display:inline-flex; align-items:center;
+  }
+  nav.chips a:hover{border-color:var(--plum)}
+
+  section{margin-top:44px; scroll-margin-top:84px}
+  .sec-head{display:flex; align-items:center; gap:14px; margin-bottom:8px; flex-wrap:wrap}
+  .sec-head .badge{
+    width:52px; height:52px; flex:0 0 52px; border-radius:16px; display:grid; place-items:center;
+    font-family:"Baloo Bhaijaan 2",sans-serif; font-weight:800; font-size:26px; color:#fff;
+  }
+  .sec-head h2{font-size:clamp(26px,4.6vw,36px); font-weight:800}
+  .sec-desc{color:var(--muted); margin:0 0 20px; max-width:760px}
+  .card{min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:24px; box-shadow:var(--shadow); padding:22px}
+  .btn{
+    border:none; border-radius:999px; padding:10px 26px; font-weight:700; font-size:17px;
+    background:var(--plum); color:#fff; transition:transform .15s ease, background .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn.coral{background:var(--coral)} .btn.teal{background:var(--teal)} .btn.gold{background:var(--gold); color:#4a3200}
+  .btn.ghost{background:transparent; color:var(--plum); border:2px solid var(--line)}
+  .btn:disabled{opacity:.45; cursor:not-allowed; transform:none}
+
+  /* ---------- Table picker ---------- */
+  .picker{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-bottom:20px}
+  .pick{
+    border:2px solid var(--line); background:var(--surface); color:var(--ink); border-radius:18px;
+    padding:10px 4px 8px; text-align:center; transition:border-color .15s, transform .15s;
+  }
+  .pick:hover{transform:translateY(-2px)}
+  .pick .n{display:block; font-family:"Baloo Bhaijaan 2",sans-serif; font-size:30px; font-weight:800; line-height:1.15}
+  .pick .t{display:block; font-size:13px; color:var(--muted); font-weight:600}
+  .pick .stars{display:block; font-size:14px; letter-spacing:2px; color:var(--line); line-height:1.4}
+  .pick .stars .on{color:var(--gold)}
+  .pick.active{border-color:var(--plum); background:var(--surface2)}
+  .pick.mastered{border-color:var(--gold)}
+
+  .learn-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:18px; align-items:start}
+  .fact-list{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px}
+  .fact-list li{
+    background:var(--surface2); border-radius:14px; padding:8px 6px; text-align:center;
+    font-family:"Baloo Bhaijaan 2",sans-serif; font-weight:700; font-size:19px; direction:ltr;
+  }
+  .fact-list li b{color:var(--plum)}
+  .skip{display:flex; flex-wrap:wrap; gap:7px; margin:8px 0 4px}
+  .skip span{
+    background:var(--surface2); border:2px dashed var(--line); border-radius:999px;
+    padding:2px 14px; font-family:"Baloo Bhaijaan 2",sans-serif; font-weight:700; font-size:19px;
+  }
+  .trick{
+    background:color-mix(in srgb, var(--gold) 14%, var(--surface));
+    border:1px solid color-mix(in srgb, var(--gold) 45%, var(--surface));
+    border-radius:18px; padding:14px 18px; margin-top:16px;
+  }
+  .trick h3{color:var(--plum); font-size:20px; margin-bottom:2px}
+  .trick p{margin:0}
+  .examples{margin-top:16px}
+  .examples h3{font-size:20px; color:var(--plum); margin-bottom:8px}
+  .example{
+    border:1px solid var(--line); border-radius:16px; padding:12px 16px; margin-bottom:10px; background:var(--surface);
+  }
+  .example .eq{font-family:"Baloo Bhaijaan 2",sans-serif; font-weight:800; font-size:23px; direction:ltr; text-align:right}
+  .example .eq b{color:var(--coral)}
+  .example p{margin:2px 0 0; color:var(--muted); font-size:15.5px}
+  .dots{display:flex; flex-wrap:wrap; gap:14px; margin-top:8px}
+  .dotgroup{display:grid; grid-template-columns:repeat(5,12px); gap:4px}
+  .dotgroup i{width:12px; height:12px; border-radius:50%; background:var(--teal)}
+
+  /* ---------- Questions ---------- */
+  .q-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; margin-top:18px}
+  .q{min-width:0; border:1px solid var(--line); border-radius:20px; padding:18px; background:var(--surface)}
+  .q .qtype{font-size:13px; font-weight:700; color:var(--teal); margin:0 0 4px}
+  .q .qtext{font-family:"Baloo Bhaijaan 2",sans-serif; font-weight:700; font-size:24px; margin:0 0 12px; line-height:1.5}
+  .q .qtext .ltr{direction:ltr; unicode-bidi:embed}
+  .opts{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:9px}
+  .opt{
+    min-width:0; border:2px solid var(--line); background:var(--surface2); color:var(--ink); border-radius:14px;
+    font-family:"Baloo Bhaijaan 2",sans-serif; font-weight:700; font-size:21px; padding:8px 6px;
+    transition:border-color .15s, background .15s;
+  }
+  .opt:hover:not(:disabled){border-color:var(--plum)}
+  .opt.right{background:color-mix(in srgb, var(--green) 18%, var(--surface)); border-color:var(--green); color:var(--green)}
+  .opt.wrong{background:color-mix(in srgb, var(--red) 14%, var(--surface)); border-color:var(--red); color:var(--red)}
+  .opt:disabled{cursor:default; opacity:.85}
+  .typed{display:flex; gap:9px}
+  .typed input{
+    flex:1 1 0%; width:100%; min-width:0; border:2px solid var(--line); border-radius:14px; background:var(--surface2);
+    color:var(--ink); font-family:"Baloo Bhaijaan 2",sans-serif; font-weight:700; font-size:22px;
+    text-align:center; padding:8px; min-height:48px;
+  }
+  .typed input.right{border-color:var(--green)} .typed input.wrong{border-color:var(--red)}
+  .feedback{margin:12px 0 0; font-weight:600; font-size:15.5px; min-height:0}
+  .feedback.good{color:var(--green)} .feedback.bad{color:var(--red)}
+  .row-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; align-items:center}
+  .hint{color:var(--muted); font-size:15px}
+
+  /* ---------- Challenge panels ---------- */
+  .arena{text-align:center}
+  .arena .big-q{
+    font-family:"Baloo Bhaijaan 2",sans-serif; font-weight:800; direction:ltr;
+    font-size:clamp(44px,10vw,72px); line-height:1.25; margin:10px 0 18px;
+  }
+  .arena .big-q .qmark{color:var(--coral)}
+  .arena .opts{max-width:520px; margin:0 auto}
+  .arena .opt{font-size:26px; padding:12px 6px}
+  .meter{max-width:560px; margin:0 auto 6px; text-align:right}
+  .meter .bar{height:12px; background:var(--surface2); border-radius:999px; overflow:hidden}
+  .meter .fill{height:100%; background:linear-gradient(90deg,var(--teal),var(--gold)); border-radius:999px; transition:width .4s ease}
+  .meter p{margin:4px 2px 0; font-size:14.5px; color:var(--muted); font-weight:600}
+  .timer{
+    display:inline-block; font-family:"Baloo Bhaijaan 2",sans-serif; font-weight:800; font-size:30px;
+    background:var(--surface2); border:2px solid var(--line); border-radius:999px; padding:2px 26px; margin-bottom:8px;
+  }
+  .timer.low{color:var(--red); border-color:var(--red)}
+  .result-box{max-width:560px; margin:0 auto}
+  .result-box .score{font-family:"Baloo Bhaijaan 2",sans-serif; font-weight:800; font-size:56px; line-height:1.2}
+  .result-stars{font-size:44px; letter-spacing:8px; color:var(--line); line-height:1.3}
+  .result-stars .on{color:var(--gold)}
+  .hidden{display:none!important}
+
+  /* ---------- Full grid ---------- */
+  .grid-scroll{overflow:hidden}
+  table.mul{max-width:100%; border-collapse:separate; border-spacing:3px; width:100%; table-layout:fixed}
+  table.mul th, table.mul td{
+    text-align:center; border-radius:9px; padding:7px 0;
+    font-family:"Baloo Bhaijaan 2",sans-serif; font-weight:700; font-size:16px;
+  }
+  table.mul th{background:var(--plum); color:#fff}
+  table.mul td{background:var(--surface2); cursor:pointer; border:none}
+  table.mul td:hover{background:color-mix(in srgb, var(--gold) 30%, var(--surface))}
+  table.mul td.hl{background:color-mix(in srgb, var(--teal) 22%, var(--surface))}
+  table.mul td.sel{background:var(--coral); color:#fff}
+  table.mul td.diag{box-shadow:inset 0 0 0 2px color-mix(in srgb, var(--gold) 65%, transparent)}
+  .grid-readout{
+    text-align:center; font-family:"Baloo Bhaijaan 2",sans-serif; font-weight:800;
+    font-size:clamp(26px,6vw,40px); margin:14px 0 2px; direction:ltr;
+  }
+  .grid-readout b{color:var(--coral)}
+  .grid-note{text-align:center; color:var(--muted); margin:0; font-size:15px}
+
+  /* ---------- Certificate ---------- */
+  .cert{
+    background:#fffdf6; color:#2b2140; border-radius:24px; padding:14px;
+    box-shadow:var(--shadow);
+  }
+  .cert-inner{
+    border:3px solid #c9a227; outline:1px solid #e8d48a; outline-offset:-10px; border-radius:16px;
+    padding:38px 24px 30px; text-align:center; position:relative; overflow:hidden;
+    background:radial-gradient(circle at 50% 0%, #fdf3d7 0%, #fffdf6 55%);
+  }
+  .cert .medal{
+    width:74px; height:74px; margin:0 auto 8px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #ffe08a, #f5b301 70%);
+    display:grid; place-items:center; font-size:36px; color:#7a5600;
+    box-shadow:0 6px 16px rgba(245,179,1,.45);
+  }
+  .cert h3{font-size:clamp(28px,5.5vw,40px); font-weight:800; color:#3d1d73}
+  .cert .cert-name{font-family:"Baloo Bhaijaan 2",sans-serif; font-weight:800; font-size:clamp(32px,7vw,48px); color:#c2410c; margin:8px 0 2px}
+  .cert p{margin:6px auto; max-width:560px; color:#55496e}
+  .cert .cert-score{font-family:"Baloo Bhaijaan 2",sans-serif; font-weight:800; font-size:24px; color:#3d1d73}
+  .cert .cert-stars{font-size:26px; letter-spacing:3px; overflow-wrap:anywhere; color:#e3d9bd}
+  .cert .cert-stars .on{color:#f5b301}
+  .cert .cert-date{font-size:14px; color:#8a7fa8}
+  footer{margin-top:48px; text-align:center; color:var(--muted); font-size:14.5px}
+  .reset{background:none; border:none; color:var(--muted); text-decoration:underline; font-size:14px; min-height:36px}
+
+  .confetti{position:fixed; inset:0; pointer-events:none; z-index:60; overflow:hidden}
+  .confetti i{position:absolute; top:-16px; width:10px; height:16px; border-radius:3px; animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(680deg)}}
+
+  @media (max-width:760px){
+    .learn-grid{grid-template-columns:minmax(0,1fr)}
+    .q-grid{grid-template-columns:minmax(0,1fr)}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .picker{grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px}
+    .pick .n{font-size:24px} .pick .t{font-size:11.5px} .pick .stars{font-size:11px; letter-spacing:1px}
+    table.mul th, table.mul td{font-size:12.5px; padding:6px 0; border-radius:6px}
+    table.mul{border-spacing:2px}
+    .card{padding:16px}
+    .fact-list li{font-size:17px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="signs" aria-hidden="true">
+    <span style="top:8%;inset-inline-start:5%;font-size:90px">×</span>
+    <span style="top:52%;inset-inline-start:10%;font-size:54px">٧×٨</span>
+    <span style="top:12%;inset-inline-end:6%;font-size:64px">٩×٩</span>
+    <span style="bottom:6%;inset-inline-end:11%;font-size:80px">×</span>
+  </div>
+  <div class="hero-inner">
+    <span class="kicker">جدول الضرب كاملًا من ١ إلى ١٠ — الصف الرابع الابتدائي</span>
+    <h1>عبقرية الرياضيات وذكية الذكيات<br><span class="name">ورد القرني</span></h1>
+    <p class="sub">رحلتكِ لإتقان جدول الضرب يا ورد</p>
+    <p class="cheer">أهلًا بكِ يا بطلة! تدرّبي على كل جدول على حدة، واجمعي النجوم والنقاط،
+      ثم واجهي تحدي السرعة والتحدي النهائي لتحصلي على شهادتكِ. أنتِ قادرة على إتقانها كلها!</p>
+    <div class="stats" role="group" aria-label="تقدمك المحفوظ">
+      <div class="stat"><b id="st-points">٠</b><span>نقطة</span></div>
+      <div class="stat"><b id="st-stars">٠</b><span>نجمة من ٣٠</span></div>
+      <div class="stat"><b id="st-correct">٠</b><span>إجابة صحيحة</span></div>
+      <div class="stat"><b id="st-streak">٠</b><span>أفضل سلسلة</span></div>
+    </div>
+    <div class="overall">
+      <div class="bar"><div class="fill" id="overall-fill"></div></div>
+      <p id="overall-text">ابدئي بأي جدول يعجبكِ يا ورد، وكل نجمة تقرّبكِ من الإتقان الكامل.</p>
+    </div>
+  </div>
+</header>
+
+<nav class="chips" aria-label="أقسام الصفحة">
+  <a href="#tables">الجداول ١–١٠</a>
+  <a href="#mixed">تدريب مجمع</a>
+  <a href="#speed">تحدي السرعة</a>
+  <a href="#final">التحدي النهائي</a>
+  <a href="#grid">الجدول الكامل</a>
+  <a href="#certificate">شهادتي</a>
+</nav>
+
+<main class="wrap">
+
+  <!-- ===== Tables 1-10 ===== -->
+  <section id="tables">
+    <div class="sec-head">
+      <div class="badge" style="background:var(--plum)">×</div>
+      <h2>تعلّمي كل جدول على حدة</h2>
+    </div>
+    <p class="sec-desc">اختاري جدولًا يا ورد: ستجدين الجدول كاملًا، والعدّ القفزي، وحيلة ذهنية،
+      وأمثلة محلولة، ثم تدريبات بتصحيح فوري واختبار إتقان قصير يمنحكِ النجوم.</p>
+    <div class="picker" id="picker" role="group" aria-label="اختيار الجدول"></div>
+
+    <div class="card">
+      <h3 class="display" id="table-title" style="font-size:30px;font-weight:800;color:var(--plum)"></h3>
+      <div class="learn-grid" style="margin-top:14px">
+        <div>
+          <h3 class="display" style="font-size:20px;margin-bottom:10px">الجدول كاملًا</h3>
+          <ul class="fact-list" id="fact-list"></ul>
+        </div>
+        <div>
+          <h3 class="display" style="font-size:20px">العدّ القفزي</h3>
+          <p class="hint" style="margin:2px 0 0" id="skip-hint"></p>
+          <div class="skip" id="skip-seq"></div>
+          <div class="trick">
+            <h3>حيلة ذهنية ذكية</h3>
+            <p id="trick-text"></p>
+          </div>
+          <div class="examples">
+            <h3>أمثلة محلولة</h3>
+            <div id="examples"></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="display" style="font-size:24px;font-weight:800;margin-top:28px">تدريبات الجدول</h3>
+      <p class="hint" style="margin:2px 0 0">أجيبي يا ورد وستعرفين فورًا إن كانت إجابتكِ صحيحة، مع شرح يساعدكِ.</p>
+      <div class="q-grid" id="exercises"></div>
+      <div class="row-actions">
+        <button class="btn ghost" id="new-exercises" type="button">تدريبات جديدة</button>
+        <button class="btn coral" id="start-mastery" type="button">اختبار إتقان هذا الجدول</button>
+        <span class="hint" id="mastery-status"></span>
+      </div>
+
+      <div id="mastery-box" class="hidden" style="margin-top:22px;border-top:2px dashed var(--line);padding-top:20px">
+        <div class="arena" id="mastery-arena"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Mixed practice ===== -->
+  <section id="mixed">
+    <div class="sec-head">
+      <div class="badge" style="background:var(--teal)">؟</div>
+      <h2>تدريب مجمع — كل الجداول</h2>
+    </div>
+    <p class="sec-desc">أسئلة مختلطة من الجداول العشرة كلها يا ورد. حافظي على سلسلة إجاباتكِ الصحيحة
+      المتتالية، فكل إجابة صحيحة تمنحكِ ١٠ نقاط.</p>
+    <div class="card arena">
+      <p class="hint" id="mixed-status" style="margin:0"></p>
+      <div class="big-q" id="mixed-q"></div>
+      <div class="opts" id="mixed-opts"></div>
+      <p class="feedback" id="mixed-feedback" aria-live="polite"></p>
+      <div class="row-actions" style="justify-content:center">
+        <button class="btn teal hidden" id="mixed-next" type="button">السؤال التالي</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Speed challenge ===== -->
+  <section id="speed">
+    <div class="sec-head">
+      <div class="badge" style="background:var(--coral)">٦٠</div>
+      <h2>تحدي السرعة — ٦٠ ثانية</h2>
+    </div>
+    <p class="sec-desc">كم عملية تستطيعين حلّها صحيحة في دقيقة واحدة يا ورد؟ ركّزي، واختاري الإجابة بسرعة ودقة.</p>
+    <div class="card arena" id="speed-arena"></div>
+  </section>
+
+  <!-- ===== Final challenge ===== -->
+  <section id="final">
+    <div class="sec-head">
+      <div class="badge" style="background:var(--gold);color:#4a3200">٢٠</div>
+      <h2>التحدي النهائي — ٢٠ سؤالًا</h2>
+    </div>
+    <p class="sec-desc">الاختبار الكبير من كل الجداول يا بطلة. نتيجتكِ هنا تُكتب في شهادتكِ،
+      وأفضل نتيجة لكِ محفوظة دائمًا.</p>
+    <div class="card arena" id="final-arena"></div>
+  </section>
+
+  <!-- ===== Full grid ===== -->
+  <section id="grid">
+    <div class="sec-head">
+      <div class="badge" style="background:var(--plum-deep)">▦</div>
+      <h2>جدول الضرب الكامل التفاعلي</h2>
+    </div>
+    <p class="sec-desc">المسي أي خانة يا ورد لتري العملية وناتجها، ولاحظي كيف تتكرر النواتج
+      على جانبي القطر الذهبي — لأن ٧×٨ هي نفسها ٨×٧.</p>
+    <div class="card">
+      <div class="grid-scroll"><table class="mul" id="mul-grid" aria-label="جدول الضرب من ١ إلى ١٠"></table></div>
+      <p class="grid-readout" id="grid-readout"></p>
+      <p class="grid-note" id="grid-note"></p>
+    </div>
+  </section>
+
+  <!-- ===== Certificate ===== -->
+  <section id="certificate">
+    <div class="sec-head">
+      <div class="badge" style="background:var(--gold);color:#4a3200">★</div>
+      <h2>شهادة تقدير ورد</h2>
+    </div>
+    <p class="sec-desc">شهادتكِ تتحدّث تلقائيًا بنجومكِ ونتيجتكِ في التحدي النهائي. نزّليها صورةً
+      واحتفظي بها يا ورد، فأنتِ تستحقينها.</p>
+    <div class="cert">
+      <div class="cert-inner">
+        <div class="medal" aria-hidden="true">★</div>
+        <h3>شهادة تقدير</h3>
+        <p>تُمنح هذه الشهادة إلى عبقرية الرياضيات وذكية الذكيات</p>
+        <div class="cert-name">ورد القرني</div>
+        <p id="cert-text">لاجتهادها في التدرب على جدول الضرب كاملًا من ١ إلى ١٠،
+          ومثابرتها الجميلة في جمع النجوم والنقاط.</p>
+        <div class="cert-stars" id="cert-stars"></div>
+        <p class="cert-score" id="cert-score"></p>
+        <p class="cert-date" id="cert-date"></p>
+      </div>
+    </div>
+    <div class="row-actions" style="justify-content:center">
+      <button class="btn gold" id="download-cert" type="button">تنزيل الشهادة صورة</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>واصلي يا ورد، فكل يوم تدريب يجعلكِ أسرع وأدقّ. تقدّمكِ محفوظ على هذا الجهاز والمتصفح.</p>
+    <button class="reset" id="reset-progress" type="button">تصفير تقدّمي والبدء من جديد</button>
+  </footer>
+</main>
+
+<script>
+"use strict";
+/* ============ Helpers ============ */
+var AR = "٠١٢٣٤٥٦٧٨٩";
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
+function $(id){ return document.getElementById(id); }
+function rand(a,b){ return a + Math.floor(Math.random()*(b-a+1)); }
+function shuffle(arr){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function eq(a,b){ return ar(a)+" × "+ar(b)+" = "+ar(a*b); }
+function normNum(s){
+  if(s==null) return NaN;
+  var t=String(s).trim().replace(/[٠-٩]/g,function(d){return AR.indexOf(d);}).replace(/[^0-9]/g,"");
+  return t==="" ? NaN : parseInt(t,10);
+}
+var PRAISE = ["أحسنتِ يا ورد!","رائع يا بطلة!","إجابة صحيحة يا عبقرية!","ممتاز يا ورد!","برافو عليكِ!","أنتِ نجمة الرياضيات يا ورد!"];
+function praise(){ return PRAISE[rand(0,PRAISE.length-1)]; }
+
+/* ============ Saved progress (same device & browser) ============ */
+var KEY = "ward-alqarni-multiplication-progress-v1";
+var state = { points:0, correct:0, answered:0, streak:0, bestStreak:0,
+              stars:{}, bestFinal:null, lastFinal:null, bestSpeed:0 };
+try{
+  var saved = JSON.parse(localStorage.getItem(KEY) || "null");
+  if(saved && typeof saved === "object"){
+    for(var k in state){ if(saved[k] !== undefined) state[k] = saved[k]; }
+  }
+}catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+function totalStars(){ var s=0; for(var i=1;i<=10;i++) s += (state.stars[i]||0); return s; }
+function masteredCount(){ var c=0; for(var i=1;i<=10;i++) if((state.stars[i]||0)>=2) c++; return c; }
+
+function refreshStats(){
+  $("st-points").textContent = ar(state.points);
+  $("st-stars").textContent = ar(totalStars());
+  $("st-correct").textContent = ar(state.correct);
+  $("st-streak").textContent = ar(state.bestStreak);
+  var pct = Math.round(totalStars()/30*100);
+  $("overall-fill").style.width = pct + "%";
+  var m = masteredCount();
+  $("overall-text").textContent = totalStars()===0
+    ? "ابدئي بأي جدول يعجبكِ يا ورد، وكل نجمة تقرّبكِ من الإتقان الكامل."
+    : "جمعتِ " + ar(totalStars()) + " نجمة من ٣٠، وأتقنتِ " + ar(m) + " من الجداول العشرة. واصلي يا ورد، أنتِ تقتربين من القمة!";
+  renderPickerStars();
+  renderCertificate();
+}
+function recordAnswer(ok, points){
+  state.answered++;
+  if(ok){
+    state.correct++;
+    state.streak++;
+    if(state.streak > state.bestStreak) state.bestStreak = state.streak;
+    state.points += (points || 10);
+  } else {
+    state.streak = 0;
+  }
+  save(); refreshStats();
+}
+
+/* ============ Mental tricks per table ============ */
+var TRICKS = {
+  1:"جدول الواحد أسهل جدول يا ورد: أي عدد × ١ يساوي العدد نفسه دائمًا. فـ ٩×١ = ٩، و٧×١ = ٧. ناتجكِ هو العدد ذاته!",
+  2:"جدول الاثنين يعني «الضعف»: اجمعي العدد مع نفسه. ٧×٢ هي ٧+٧ = ١٤. وكل نواتج هذا الجدول أعداد زوجية.",
+  3:"اجمعي أرقام الناتج وستجدينها من مضاعفات ٣ دائمًا! مثلًا ٧×٣ = ٢١ و٢+١ = ٣. وإذا نسيتِ ناتجًا، ضاعفي العدد ثم أضيفيه مرة: ٨×٣ = ١٦+٨ = ٢٤.",
+  4:"ضاعفي ثم ضاعفي مرة أخرى يا ورد: ٧×٤ يعني ضعف ٧ وهو ١٤، ثم ضعف ١٤ وهو ٢٨. مضاعفة مرتين أسرع من الحفظ!",
+  5:"نواتج جدول الخمسة تنتهي دائمًا بـ ٠ أو ٥. وحيلة سريعة: اضربي في ١٠ ثم اقسمي على ٢. مثلًا ٨×٥: ‏٨×١٠ = ٨٠ ونصفها ٤٠.",
+  6:"إذا ضربتِ ٦ في عدد زوجي، ينتهي الناتج بالعدد نفسه! ٦×٤ = ٢٤ و٦×٨ = ٤٨. جرّبيها وستدهشكِ يا ورد.",
+  7:"جدول السبعة يحتاج تدريبًا، فتذكّري الجملة الشهيرة: ٥٦ = ٧×٨، فالأعداد ٥، ٦، ٧، ٨ مرتبة تصاعديًا! وللباقي: ٧×٦ = ٤٢ و٧×٩ = ٦٣.",
+  8:"ضاعفي ثلاث مرات: ٦×٨ يعني ضعف ٦ = ١٢، ثم ضعف ١٢ = ٢٤، ثم ضعف ٢٤ = ٤٨. ثلاث مضاعفات وتصلين يا بطلة!",
+  9:"أجمل حيلة يا ورد: اجمعي رقمي الناتج تجدينهما ٩ دائمًا، مثل ٧×٩ = ٦٣ و٦+٣ = ٩. وأيضًا: اضربي في ١٠ ثم اطرحي العدد: ٧×٩ = ٧٠−٧ = ٦٣.",
+  10:"جدول العشرة هدية: أضيفي صفرًا إلى يمين العدد فقط! ٧×١٠ = ٧٠ و٩×١٠ = ٩٠. أسهل ما يكون."
+};
+var CONTEXTS = [
+  {item:"أقلام", container:"علب", one:"علبة"},
+  {item:"كتب", container:"رفوف", one:"رف"},
+  {item:"حبات فراولة", container:"أطباق", one:"طبق"},
+  {item:"ملصقات", container:"صفحات", one:"صفحة"},
+  {item:"خرزات", container:"أساور", one:"سوار"},
+  {item:"كعكات", container:"صوانٍ", one:"صينية"}
+];
+
+/* ============ Question factory ============ */
+function makeOptions(answer, a, b){
+  var pool = [answer+a, answer-a, answer+b, answer-b, answer+1, answer-1, answer+10, answer-10, (a+1)*b, a*(b+1)];
+  var opts = [answer];
+  shuffle(pool).forEach(function(v){
+    if(opts.length<4 && v>0 && opts.indexOf(v)===-1) opts.push(v);
+  });
+  var extra = answer+2;
+  while(opts.length<4){ if(opts.indexOf(extra)===-1) opts.push(extra); extra++; }
+  return shuffle(opts);
+}
+/* kind: direct | missing | typed | judge | story | addition */
+function makeQuestion(a, b, kind){
+  var p = a*b;
+  if(kind==="missing"){
+    var hideFirst = Math.random()<0.5;
+    return { kind:kind, answer: hideFirst?a:b, a:a, b:b,
+      type:"أكملي العامل المفقود",
+      html:'<span class="ltr">' + (hideFirst ? "؟ × "+ar(b) : ar(a)+" × ؟") + " = "+ar(p) + "</span>",
+      explain:"لأن " + eq(a,b) + "، فالعامل المفقود هو " + ar(hideFirst?a:b) + "." };
+  }
+  if(kind==="typed"){
+    return { kind:kind, answer:p, a:a, b:b, type:"اكتبي الناتج بنفسكِ",
+      html:'<span class="ltr">' + ar(a)+" × "+ar(b)+" = ؟</span>",
+      explain:"الناتج الصحيح: " + eq(a,b) + "." };
+  }
+  if(kind==="judge"){
+    var shown = Math.random()<0.5 ? p : p + (Math.random()<0.5 ? a : -a);
+    if(shown<=0) shown = p + a;
+    return { kind:kind, answer: shown===p ? 1 : 0, a:a, b:b, type:"صح أم خطأ؟",
+      html:'<span class="ltr">' + ar(a)+" × "+ar(b)+" = "+ar(shown) + "</span>",
+      explain: shown===p ? "نعم، " + eq(a,b) + " تمامًا."
+                         : "ليست صحيحة، لأن " + eq(a,b) + " وليس " + ar(shown) + ".",
+      judgeOptions:true };
+  }
+  if(kind==="story"){
+    var c = CONTEXTS[rand(0,CONTEXTS.length-1)];
+    return { kind:kind, answer:p, a:a, b:b, type:"مسألة من الحياة",
+      html:"لدى ورد " + ar(b) + " " + c.container + "، في كل " + c.one + " " + ar(a) + " " + c.item + ". كم " + c.item + " لديها كلها؟",
+      explain:"نضرب " + ar(b) + " × " + ar(a) + " = " + ar(p) + "، إذن لديها " + ar(p) + " " + c.item + "." };
+  }
+  if(kind==="addition"){
+    var parts = []; for(var i=0;i<b;i++) parts.push(ar(a));
+    return { kind:kind, answer:p, a:a, b:b, type:"الضرب جمع متكرر",
+      html:'<span class="ltr">' + parts.join(" + ") + " = ؟</span>",
+      explain:"جمعنا " + ar(a) + " عدد " + ar(b) + " مرات، وهذا هو " + eq(a,b) + "." };
+  }
+  return { kind:"direct", answer:p, a:a, b:b, type:"اختاري الناتج الصحيح",
+    html:'<span class="ltr">' + ar(a)+" × "+ar(b)+" = ؟</span>",
+    explain:"لأن " + eq(a,b) + "." };
+}
+function renderOptions(box, q, onDone){
+  box.innerHTML = "";
+  var values = q.judgeOptions ? [1,0] : makeOptions(q.answer, q.a, q.b);
+  values.forEach(function(v){
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "opt";
+    btn.textContent = q.judgeOptions ? (v===1 ? "صحيحة ✓" : "خاطئة ✗") : ar(v);
+    btn.addEventListener("click", function(){
+      var ok = v === q.answer;
+      Array.prototype.forEach.call(box.children, function(el){ el.disabled = true; });
+      btn.classList.add(ok ? "right" : "wrong");
+      if(!ok){
+        Array.prototype.forEach.call(box.children, function(el, i){
+          if(values[i] === q.answer) el.classList.add("right");
+        });
+      }
+      onDone(ok);
+    });
+    box.appendChild(btn);
+  });
+}
+
+/* ============ Table picker & lesson ============ */
+var currentTable = 7;
+function starsHTML(n){
+  var s=""; for(var i=1;i<=3;i++) s += '<span class="'+(i<=n?"on":"")+'">★</span>';
+  return s;
+}
+function buildPicker(){
+  var picker = $("picker"); picker.innerHTML = "";
+  for(var n=1;n<=10;n++){
+    (function(n){
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "pick"; btn.id = "pick-"+n;
+      btn.setAttribute("aria-label", "جدول " + ar(n));
+      btn.innerHTML = '<span class="n">'+ar(n)+'</span><span class="t">جدول '+ar(n)+'</span>'+
+                      '<span class="stars" id="pick-stars-'+n+'"></span>';
+      btn.addEventListener("click", function(){ selectTable(n, true); });
+      picker.appendChild(btn);
+    })(n);
+  }
+  renderPickerStars();
+}
+function renderPickerStars(){
+  for(var n=1;n<=10;n++){
+    var el = $("pick-stars-"+n), btn = $("pick-"+n);
+    if(!el || !btn) continue;
+    el.innerHTML = starsHTML(state.stars[n]||0);
+    btn.classList.toggle("mastered", (state.stars[n]||0) >= 3);
+    btn.classList.toggle("active", n === currentTable);
+  }
+}
+function selectTable(n, scroll){
+  currentTable = n;
+  $("mastery-box").classList.add("hidden");
+  $("table-title").textContent = "جدول " + ar(n) + " — هيا نتقنه يا ورد";
+  var facts = "";
+  for(var i=1;i<=10;i++) facts += "<li>"+ar(n)+" × "+ar(i)+" = <b>"+ar(n*i)+"</b></li>";
+  $("fact-list").innerHTML = facts;
+  $("skip-hint").textContent = "عدّي قفزًا بمقدار " + ar(n) + " في كل مرة، وستمرّين على نواتج الجدول كلها:";
+  var seq = "";
+  for(var j=1;j<=10;j++) seq += "<span>"+ar(n*j)+"</span>";
+  $("skip-seq").innerHTML = seq;
+  $("trick-text").textContent = TRICKS[n];
+  renderExamples(n);
+  renderExercises(n);
+  updateMasteryStatus();
+  renderPickerStars();
+  if(scroll) $("tables").scrollIntoView({behavior:"smooth", block:"start"});
+}
+function renderExamples(n){
+  var picks = shuffle([3,4,6,7,8,9]).slice(0,2).sort(function(x,y){return x-y;});
+  var html = "";
+  picks.forEach(function(k, idx){
+    var add = []; for(var i=0;i<k;i++) add.push(ar(n));
+    html += '<div class="example"><div class="eq">'+ar(n)+" × "+ar(k)+" = <b>"+ar(n*k)+'</b></div>';
+    if(idx===0){
+      html += "<p>يعني " + ar(k) + " مجموعات، في كل مجموعة " + ar(n) + ". بالجمع المتكرر: " +
+              add.join(" + ") + " = " + ar(n*k) + ".</p>";
+      if(n<=10 && k<=6){
+        html += '<div class="dots" aria-hidden="true">';
+        for(var g=0;g<k;g++){ html += '<span class="dotgroup">'; for(var d=0;d<n;d++) html += "<i></i>"; html += "</span>"; }
+        html += "</div>";
+      }
+    } else {
+      html += "<p>وبالتبديل أيضًا: " + ar(k) + " × " + ar(n) + " = " + ar(n*k) +
+              "، فترتيب العاملين لا يغيّر الناتج أبدًا يا ورد.</p>";
+    }
+    html += "</div>";
+  });
+  $("examples").innerHTML = html;
+}
+function renderExercises(n){
+  var kinds = ["direct","missing","typed","judge","story","addition"];
+  var factors = shuffle([2,3,4,5,6,7,8,9,10,rand(2,10)]);
+  var box = $("exercises"); box.innerHTML = "";
+  kinds.forEach(function(kind, idx){
+    var q = makeQuestion(n, factors[idx], kind);
+    var card = document.createElement("div"); card.className = "q";
+    card.innerHTML = '<p class="qtype">'+q.type+'</p><p class="qtext">'+q.html+"</p>";
+    var fb = document.createElement("p"); fb.className = "feedback"; fb.setAttribute("aria-live","polite");
+    function done(ok){
+      recordAnswer(ok, 10);
+      fb.className = "feedback " + (ok ? "good" : "bad");
+      fb.textContent = ok ? praise() + " " + q.explain
+                          : "قريبة يا ورد، حاولي تذكّرها: " + q.explain;
+    }
+    if(kind === "typed"){
+      var row = document.createElement("div"); row.className = "typed";
+      var input = document.createElement("input");
+      input.type = "text"; input.inputMode = "numeric"; input.placeholder = "؟";
+      input.setAttribute("aria-label","اكتبي الناتج");
+      var check = document.createElement("button");
+      check.type = "button"; check.className = "btn teal"; check.textContent = "تحققي";
+      function submit(){
+        if(input.disabled) return;
+        var v = normNum(input.value);
+        if(isNaN(v)){ fb.className="feedback bad"; fb.textContent="اكتبي عددًا أولًا يا ورد."; return; }
+        input.disabled = true; check.disabled = true;
+        var ok = v === q.answer;
+        input.classList.add(ok ? "right" : "wrong");
+        done(ok);
+      }
+      check.addEventListener("click", submit);
+      input.addEventListener("keydown", function(e){ if(e.key === "Enter") submit(); });
+      row.appendChild(input); row.appendChild(check); card.appendChild(row);
+    } else {
+      var opts = document.createElement("div"); opts.className = "opts";
+      renderOptions(opts, q, done);
+      card.appendChild(opts);
+    }
+    card.appendChild(fb);
+    box.appendChild(card);
+  });
+}
+function updateMasteryStatus(){
+  var s = state.stars[currentTable] || 0;
+  $("mastery-status").textContent = s===0
+    ? "٨ أسئلة قصيرة، ونجومكِ تنتظركِ يا ورد."
+    : "نجومكِ في جدول " + ar(currentTable) + ": " + ar(s) + " من ٣ — يمكنكِ تحسينها متى شئتِ.";
+}
+$("new-exercises").addEventListener("click", function(){ renderExercises(currentTable); });
+</script>
+
+<script>
+"use strict";
+/* ============ Confetti ============ */
+function confetti(){
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var box = document.createElement("div"); box.className = "confetti"; box.setAttribute("aria-hidden","true");
+  var colors = ["#f5b301","#ff6b5e","#0e9594","#5b2ea6","#ff8fab"];
+  for(var i=0;i<70;i++){
+    var p = document.createElement("i");
+    p.style.left = Math.random()*100 + "vw";
+    p.style.background = colors[rand(0,colors.length-1)];
+    p.style.animationDuration = (2.2 + Math.random()*1.6) + "s";
+    p.style.animationDelay = (Math.random()*0.5) + "s";
+    box.appendChild(p);
+  }
+  document.body.appendChild(box);
+  setTimeout(function(){ box.remove(); }, 4600);
+}
+
+/* ============ Generic sequential quiz runner ============ */
+/* cfg: {arena, total, makeQ(i)->q, onFinish(score), title} */
+function runQuiz(cfg){
+  var idx = 0, score = 0;
+  function show(){
+    if(idx >= cfg.total){ cfg.onFinish(score); return; }
+    var q = cfg.makeQ(idx);
+    cfg.arena.innerHTML =
+      '<div class="meter"><div class="bar"><div class="fill" style="width:'+Math.round(idx/cfg.total*100)+'%"></div></div>' +
+      "<p>" + cfg.title + " — السؤال " + ar(idx+1) + " من " + ar(cfg.total) +
+      " · إجاباتكِ الصحيحة حتى الآن: " + ar(score) + "</p></div>" +
+      '<p class="qtype" style="color:var(--teal);font-weight:700;margin:10px 0 0">'+q.type+"</p>" +
+      '<div class="big-q" style="'+(q.kind==="story"?"font-size:clamp(24px,5vw,34px);direction:rtl":"")+'">'+q.html+"</div>" +
+      '<div class="opts"></div><p class="feedback" aria-live="polite"></p>' +
+      '<div class="row-actions" style="justify-content:center"><button type="button" class="btn hidden">التالي</button></div>';
+    var opts = cfg.arena.querySelector(".opts");
+    var fb = cfg.arena.querySelector(".feedback");
+    var next = cfg.arena.querySelector(".row-actions .btn");
+    function done(ok){
+      if(ok) score++;
+      recordAnswer(ok, cfg.pointsPer || 10);
+      fb.className = "feedback " + (ok ? "good" : "bad");
+      fb.textContent = ok ? praise() + " " + q.explain : "لا بأس يا ورد. " + q.explain;
+      next.textContent = idx+1 >= cfg.total ? "عرض النتيجة" : "السؤال التالي";
+      next.classList.remove("hidden");
+      next.focus();
+    }
+    if(q.kind === "typed"){
+      opts.innerHTML = "";
+      var row = document.createElement("div"); row.className = "typed";
+      row.style.maxWidth = "420px"; row.style.margin = "0 auto";
+      var input = document.createElement("input");
+      input.type = "text"; input.inputMode = "numeric"; input.placeholder = "؟";
+      input.setAttribute("aria-label","اكتبي الناتج");
+      var check = document.createElement("button");
+      check.type = "button"; check.className = "btn teal"; check.textContent = "تحققي";
+      function submit(){
+        if(input.disabled) return;
+        var v = normNum(input.value);
+        if(isNaN(v)){ fb.className="feedback bad"; fb.textContent="اكتبي عددًا أولًا يا ورد."; return; }
+        input.disabled = true; check.disabled = true;
+        input.classList.add(v===q.answer ? "right" : "wrong");
+        done(v === q.answer);
+      }
+      check.addEventListener("click", submit);
+      input.addEventListener("keydown", function(e){ if(e.key==="Enter") submit(); });
+      row.appendChild(input); row.appendChild(check); opts.appendChild(row);
+      input.focus();
+    } else {
+      renderOptions(opts, q, done);
+    }
+    next.addEventListener("click", function(){ idx++; show(); });
+  }
+  show();
+}
+
+/* ============ Mastery test per table (8 questions, stars) ============ */
+$("start-mastery").addEventListener("click", function(){
+  var n = currentTable;
+  var box = $("mastery-box"); box.classList.remove("hidden");
+  box.scrollIntoView({behavior:"smooth", block:"center"});
+  var factors = shuffle([1,2,3,4,5,6,7,8,9,10]).slice(0,8);
+  var kinds = shuffle(["direct","direct","missing","typed","direct","missing","judge","direct"]);
+  runQuiz({
+    arena: $("mastery-arena"), total: 8, pointsPer: 15,
+    title: "اختبار إتقان جدول " + ar(n),
+    makeQ: function(i){ return makeQuestion(n, factors[i], kinds[i]); },
+    onFinish: function(score){
+      var stars = score===8 ? 3 : score>=6 ? 2 : score>=4 ? 1 : 0;
+      var prev = state.stars[n] || 0;
+      if(stars > prev){ state.stars[n] = stars; state.points += stars*20; }
+      save(); refreshStats(); updateMasteryStatus();
+      var msg = stars===3 ? "إتقان كامل يا عبقرية! جدول " + ar(n) + " صار في جيبكِ."
+              : stars===2 ? "أحسنتِ يا ورد! اقتربتِ جدًا من الإتقان الكامل."
+              : stars===1 ? "بداية جميلة يا ورد، تدرّبي قليلًا ثم عودي للاختبار."
+              : "لا بأس يا بطلة، راجعي الجدول والحيلة الذهنية ثم حاولي مجددًا، أنتِ قادرة!";
+      $("mastery-arena").innerHTML =
+        '<div class="result-box"><p class="hint" style="margin:0">نتيجتكِ في جدول '+ar(n)+'</p>' +
+        '<div class="score">'+ar(score)+" / "+ar(8)+"</div>" +
+        '<div class="result-stars">'+starsHTML(stars)+"</div>" +
+        "<p>"+msg+"</p>" +
+        '<div class="row-actions" style="justify-content:center">' +
+        '<button type="button" class="btn coral" id="mastery-again">حاولي مرة أخرى</button>' +
+        '<button type="button" class="btn ghost" id="mastery-close">إغلاق</button></div></div>';
+      if(stars>=2) confetti();
+      $("mastery-again").addEventListener("click", function(){ $("start-mastery").click(); });
+      $("mastery-close").addEventListener("click", function(){ box.classList.add("hidden"); });
+    }
+  });
+});
+
+/* ============ Mixed practice ============ */
+var mixedCount = 0;
+function nextMixed(){
+  var a = rand(2,10), b = rand(2,10);
+  var kinds = ["direct","direct","missing","direct","judge"];
+  var q = makeQuestion(a, b, kinds[rand(0,kinds.length-1)]);
+  mixedCount++;
+  $("mixed-status").textContent = "سؤال التدريب رقم " + ar(mixedCount) +
+    " · سلسلتكِ الحالية: " + ar(state.streak) + " إجابة صحيحة متتالية";
+  $("mixed-q").innerHTML = q.html.replace('class="ltr"','');
+  $("mixed-feedback").textContent = "";
+  $("mixed-feedback").className = "feedback";
+  $("mixed-next").classList.add("hidden");
+  renderOptions($("mixed-opts"), q, function(ok){
+    recordAnswer(ok, 10);
+    var fb = $("mixed-feedback");
+    fb.className = "feedback " + (ok ? "good" : "bad");
+    fb.textContent = ok ? praise() + " " + q.explain : "قريبة يا ورد. " + q.explain;
+    $("mixed-status").textContent = "سؤال التدريب رقم " + ar(mixedCount) +
+      " · سلسلتكِ الحالية: " + ar(state.streak) + " إجابة صحيحة متتالية";
+    $("mixed-next").classList.remove("hidden");
+  });
+}
+$("mixed-next").addEventListener("click", nextMixed);
+
+/* ============ Speed challenge (60 seconds) ============ */
+var speedTimer = null;
+function speedIntro(){
+  clearInterval(speedTimer);
+  $("speed-arena").innerHTML =
+    '<div class="result-box"><p>عندما تضغطين «ابدئي» سيبدأ العدّ التنازلي من ٦٠ ثانية يا ورد، ' +
+    "وكل إجابة صحيحة تمنحكِ ٥ نقاط. جاهزة يا بطلة؟</p>" +
+    (state.bestSpeed>0 ? '<p class="hint">أفضل نتيجة لكِ حتى الآن: '+ar(state.bestSpeed)+" إجابة صحيحة في دقيقة.</p>" : "") +
+    '<button type="button" class="btn coral" id="speed-start" style="font-size:20px;padding:12px 40px">ابدئي التحدي</button></div>';
+  $("speed-start").addEventListener("click", speedRun);
+}
+function speedRun(){
+  var left = 60, score = 0, wrong = 0, locked = false;
+  $("speed-arena").innerHTML =
+    '<div class="timer" id="speed-timer">'+ar(left)+'</div>' +
+    '<p class="hint" id="speed-status" style="margin:0"></p>' +
+    '<div class="big-q" id="speed-q"></div><div class="opts" id="speed-opts"></div>';
+  function status(){ $("speed-status").textContent = "صحيحة: " + ar(score) + " · خاطئة: " + ar(wrong); }
+  function ask(){
+    locked = false;
+    var a = rand(2,10), b = rand(2,10);
+    var q = makeQuestion(a, b, "direct");
+    $("speed-q").innerHTML = ar(a) + " × " + ar(b) + ' = <span class="qmark">؟</span>';
+    renderOptions($("speed-opts"), q, function(ok){
+      if(locked) return; locked = true;
+      if(ok) score++; else wrong++;
+      recordAnswer(ok, 5);
+      status();
+      setTimeout(function(){ if(left>0) ask(); }, ok ? 220 : 650);
+    });
+    status();
+  }
+  ask();
+  clearInterval(speedTimer);
+  speedTimer = setInterval(function(){
+    left--;
+    var t = $("speed-timer");
+    if(t){ t.textContent = ar(Math.max(left,0)); t.classList.toggle("low", left<=10); }
+    if(left<=0){
+      clearInterval(speedTimer);
+      if(score > state.bestSpeed) state.bestSpeed = score;
+      save(); refreshStats();
+      var msg = score>=25 ? "سرعة مذهلة يا ورد! أنتِ صاروخ الرياضيات."
+              : score>=18 ? "رائع يا بطلة! سرعتكِ ودقتكِ تتحسنان بسرعة."
+              : score>=10 ? "أحسنتِ يا ورد! مع التدريب ستصبحين أسرع."
+              : "بداية طيبة يا ورد، كل محاولة تجعلكِ أسرع. حاولي مجددًا!";
+      $("speed-arena").innerHTML =
+        '<div class="result-box"><p class="hint" style="margin:0">انتهت الدقيقة يا ورد</p>' +
+        '<div class="score">'+ar(score)+'</div><p>إجابة صحيحة · خاطئة: '+ar(wrong)+
+        " · أفضل نتيجة لكِ: "+ar(state.bestSpeed)+"</p><p>"+msg+"</p>" +
+        '<button type="button" class="btn coral" id="speed-again">العبـي مرة أخرى</button></div>';
+      if(score>=18) confetti();
+      $("speed-again").addEventListener("click", speedRun);
+    }
+  }, 1000);
+}
+
+/* ============ Final challenge (20 questions) ============ */
+function finalIntro(){
+  $("final-arena").innerHTML =
+    '<div class="result-box"><p>٢٠ سؤالًا من الجداول العشرة كلها يا ورد، بأنواع مختلفة: ' +
+    "اختيار من متعدد، وعامل مفقود، وكتابة الناتج بنفسكِ. كل إجابة صحيحة بـ ٢٠ نقطة.</p>" +
+    (state.bestFinal!==null ? '<p class="hint">أفضل نتيجة لكِ حتى الآن: '+ar(state.bestFinal)+" من ٢٠.</p>" : "") +
+    '<button type="button" class="btn gold" id="final-start" style="font-size:20px;padding:12px 40px">ابدئي التحدي النهائي</button></div>';
+  $("final-start").addEventListener("click", finalRun);
+}
+function finalRun(){
+  var pairs = [];
+  while(pairs.length < 20){
+    var a = rand(2,10), b = rand(2,10), key = a+"x"+b;
+    if(pairs.indexOf(key)===-1) pairs.push(key);
+  }
+  var kinds = shuffle(["direct","missing","typed","direct","judge","story","direct","missing","typed","direct",
+                       "addition","direct","missing","typed","judge","direct","story","missing","direct","typed"]);
+  runQuiz({
+    arena: $("final-arena"), total: 20, pointsPer: 20,
+    title: "التحدي النهائي",
+    makeQ: function(i){
+      var p = pairs[i].split("x");
+      return makeQuestion(+p[0], +p[1], kinds[i]);
+    },
+    onFinish: function(score){
+      state.lastFinal = score;
+      var isBest = state.bestFinal===null || score > state.bestFinal;
+      if(isBest) state.bestFinal = score;
+      if(score>=16) state.points += 100;
+      save(); refreshStats();
+      var pct = Math.round(score/20*100);
+      var grade = score===20 ? "علامة كاملة! أنتِ عبقرية الرياضيات وذكية الذكيات بحق يا ورد."
+                : score>=18 ? "ممتاز جدًا يا بطلة، إتقان شبه كامل!"
+                : score>=15 ? "رائع يا ورد، جدول الضرب صار صديقكِ."
+                : score>=11 ? "أحسنتِ يا ورد، واصلي التدريب وستصلين إلى القمة."
+                : "محاولة شجاعة يا ورد، راجعي الجداول التي أخطأتِ فيها ثم عودي أقوى.";
+      $("final-arena").innerHTML =
+        '<div class="result-box"><p class="hint" style="margin:0">نتيجتكِ في التحدي النهائي يا ورد</p>' +
+        '<div class="score">'+ar(score)+" / "+ar(20)+"</div>" +
+        "<p>"+ar(pct)+"٪ · أفضل نتيجة لكِ: "+ar(state.bestFinal)+" من ٢٠"+
+        (isBest && score>0 ? " · هذه أفضل نتيجة جديدة لكِ!" : "")+"</p>" +
+        "<p>"+grade+"</p>" +
+        '<div class="row-actions" style="justify-content:center">' +
+        '<button type="button" class="btn gold" id="final-again">حاولي مرة أخرى</button>' +
+        '<a class="btn ghost" href="#certificate" style="text-decoration:none;display:inline-flex;align-items:center">شاهدي شهادتكِ</a>' +
+        "</div></div>";
+      if(score>=15) confetti();
+      $("final-again").addEventListener("click", finalRun);
+    }
+  });
+}
+
+/* ============ Interactive full grid ============ */
+function buildGrid(){
+  var t = $("mul-grid"), html = "<tr><th>×</th>";
+  for(var c=1;c<=10;c++) html += "<th>"+ar(c)+"</th>";
+  html += "</tr>";
+  for(var r=1;r<=10;r++){
+    html += "<tr><th>"+ar(r)+"</th>";
+    for(var c2=1;c2<=10;c2++){
+      html += '<td data-r="'+r+'" data-c="'+c2+'" class="'+(r===c2?"diag":"")+'" tabindex="0" role="button" aria-label="'+
+              ar(r)+" في "+ar(c2)+" يساوي "+ar(r*c2)+'">'+ar(r*c2)+"</td>";
+    }
+    html += "</tr>";
+  }
+  t.innerHTML = html;
+  function pick(r, c){
+    Array.prototype.forEach.call(t.querySelectorAll("td"), function(td){
+      var tr = +td.getAttribute("data-r"), tc = +td.getAttribute("data-c");
+      td.classList.toggle("hl", tr===r || tc===c);
+      td.classList.toggle("sel", tr===r && tc===c);
+    });
+    $("grid-readout").innerHTML = ar(r)+" × "+ar(c)+" = <b>"+ar(r*c)+"</b>";
+    $("grid-note").textContent = r===c
+      ? "هذا مربع العدد " + ar(r) + " يا ورد، ويقع على القطر الذهبي."
+      : "وتذكّري يا ورد: " + ar(c) + " × " + ar(r) + " = " + ar(r*c) + " أيضًا، فالناتج لا يتغير بتبديل العاملين.";
+  }
+  t.addEventListener("click", function(e){
+    var td = e.target.closest ? e.target.closest("td") : null;
+    if(td) pick(+td.getAttribute("data-r"), +td.getAttribute("data-c"));
+  });
+  t.addEventListener("keydown", function(e){
+    var td = e.target.closest ? e.target.closest("td") : null;
+    if(td && (e.key==="Enter" || e.key===" ")){ e.preventDefault(); pick(+td.getAttribute("data-r"), +td.getAttribute("data-c")); }
+  });
+  pick(7,8);
+}
+
+/* ============ Certificate ============ */
+function certLines(){
+  var stars = totalStars();
+  var score = state.bestFinal;
+  return { stars: stars, score: score };
+}
+function renderCertificate(){
+  var c = certLines();
+  var shown = Math.round(c.stars/30*10); /* 10 decorative stars scaled to progress */
+  var html = "";
+  for(var i=1;i<=10;i++) html += '<span class="'+(i<=shown?"on":"")+'">★</span>';
+  $("cert-stars").innerHTML = html;
+  $("cert-score").textContent = c.score!==null
+    ? "نتيجتها في التحدي النهائي: " + ar(c.score) + " من ٢٠ · نجومها: " + ar(c.stars) + " من ٣٠ · نقاطها: " + ar(state.points)
+    : "نجومها حتى الآن: " + ar(c.stars) + " من ٣٠ · نقاطها: " + ar(state.points) + " — وبانتظار نتيجتها في التحدي النهائي";
+  var d = new Date();
+  $("cert-date").textContent = "بتاريخ " + ar(d.getDate()) + " / " + ar(d.getMonth()+1) + " / " + ar(d.getFullYear());
+}
+$("download-cert").addEventListener("click", function(){
+  var btn = this; btn.disabled = true; btn.textContent = "جارٍ تجهيز الشهادة…";
+  function draw(){
+    var W = 1400, H = 990;
+    var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    var x = cv.getContext("2d");
+    x.fillStyle = "#fffdf6"; x.fillRect(0,0,W,H);
+    var grad = x.createRadialGradient(W/2,0,60,W/2,0,900);
+    grad.addColorStop(0,"#fdf3d7"); grad.addColorStop(1,"#fffdf6");
+    x.fillStyle = grad; x.fillRect(0,0,W,H);
+    x.strokeStyle = "#c9a227"; x.lineWidth = 7; x.strokeRect(36,36,W-72,H-72);
+    x.strokeStyle = "#e8d48a"; x.lineWidth = 2; x.strokeRect(58,58,W-116,H-116);
+    x.direction = "rtl"; x.textAlign = "center";
+    /* medal */
+    var mg = x.createRadialGradient(W/2-22,150,10,W/2,178,72);
+    mg.addColorStop(0,"#ffe08a"); mg.addColorStop(1,"#f5b301");
+    x.fillStyle = mg; x.beginPath(); x.arc(W/2,178,66,0,Math.PI*2); x.fill();
+    x.fillStyle = "#7a5600"; x.font = "76px 'Baloo Bhaijaan 2', sans-serif";
+    x.fillText("★", W/2, 206);
+    x.fillStyle = "#3d1d73"; x.font = "800 84px 'Baloo Bhaijaan 2', sans-serif";
+    x.fillText("شهادة تقدير", W/2, 348);
+    x.fillStyle = "#55496e"; x.font = "600 40px 'IBM Plex Sans Arabic', sans-serif";
+    x.fillText("تُمنح هذه الشهادة إلى عبقرية الرياضيات وذكية الذكيات", W/2, 422);
+    x.fillStyle = "#c2410c"; x.font = "800 104px 'Baloo Bhaijaan 2', sans-serif";
+    x.fillText("ورد القرني", W/2, 552);
+    x.fillStyle = "#55496e"; x.font = "500 38px 'IBM Plex Sans Arabic', sans-serif";
+    x.fillText("لاجتهادها في التدرب على جدول الضرب كاملًا من ١ إلى ١٠،", W/2, 632);
+    x.fillText("ومثابرتها الجميلة في جمع النجوم والنقاط.", W/2, 690);
+    var c = certLines();
+    var shown = Math.round(c.stars/30*10), starStr = "";
+    for(var i=1;i<=10;i++) starStr += "★";
+    x.font = "54px 'Baloo Bhaijaan 2', sans-serif";
+    x.fillStyle = "#e3d9bd"; x.fillText(starStr, W/2, 772);
+    if(shown>0){
+      var gold = ""; for(var j=0;j<shown;j++) gold += "★";
+      var fullW = x.measureText(starStr).width, goldW = x.measureText(gold).width;
+      x.fillStyle = "#f5b301";
+      x.fillText(gold, W/2 + (fullW-goldW)/2, 772);
+    }
+    x.fillStyle = "#3d1d73"; x.font = "800 44px 'Baloo Bhaijaan 2', sans-serif";
+    x.fillText($("cert-score").textContent, W/2, 848);
+    x.fillStyle = "#8a7fa8"; x.font = "500 30px 'IBM Plex Sans Arabic', sans-serif";
+    x.fillText($("cert-date").textContent, W/2, 910);
+    var a = document.createElement("a");
+    a.download = "شهادة-ورد-القرني-جدول-الضرب.png";
+    a.href = cv.toDataURL("image/png");
+    document.body.appendChild(a); a.click(); a.remove();
+    btn.disabled = false; btn.textContent = "تنزيل الشهادة صورة";
+  }
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(draw); } else { draw(); }
+});
+
+/* ============ Reset & init ============ */
+$("reset-progress").addEventListener("click", function(){
+  if(this.dataset.armed){
+    state = { points:0, correct:0, answered:0, streak:0, bestStreak:0, stars:{}, bestFinal:null, lastFinal:null, bestSpeed:0 };
+    save(); refreshStats(); updateMasteryStatus(); speedIntro(); finalIntro();
+    this.textContent = "تصفير تقدّمي والبدء من جديد"; delete this.dataset.armed;
+  } else {
+    this.dataset.armed = "1";
+    this.textContent = "متأكدة يا ورد؟ اضغطي مرة أخرى لتصفير النقاط والنجوم";
+    var self = this;
+    setTimeout(function(){ delete self.dataset.armed; self.textContent = "تصفير تقدّمي والبدء من جديد"; }, 4000);
+  }
+});
+
+buildPicker();
+selectTable(7, false);
+nextMixed();
+speedIntro();
+finalIntro();
+buildGrid();
+refreshStats();
+</script>
+</body>
+</html>
